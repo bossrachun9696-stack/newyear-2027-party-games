@@ -1725,8 +1725,8 @@
       .pointer-pill { font-size: 0.88rem; padding: 5px 14px; }
       .mode-pill { font-size: 0.73rem; padding: 5px 8px; }
       #btn-wheel-shuffle { padding: 7px 10px; font-size: 0.76rem; }
-      #race-mini-lb { width: 175px; padding: 8px 10px; }
-      .mini-lb-row { font-size: 0.72rem; padding: 3px 5px; }
+      #race-mini-lb { width: 205px; padding: 9px 11px; }
+      .mini-lb-row { font-size: 0.85rem; font-weight: 700; padding: 4px 6px; }
       #race-event-ticker { top: auto; bottom: 96px; }
       .event-toast { font-size: 0.78rem; padding: 5px 13px; }
       .btn-primary-neon { padding: 13px 28px; font-size: 1rem; }
@@ -4731,42 +4731,58 @@
 
         _createNameSprite(text, hexColor) {
           const c = document.createElement('canvas');
-          c.width = 320;
-          c.height = 76;
+          c.width = 512;
+          c.height = 140;
           const ctx = c.getContext('2d');
 
-          // Rounded glass pill
-          ctx.fillStyle = 'rgba(6, 10, 26, 0.86)';
-          const r = 24;
+          // High-contrast dark pill with bright neon border
+          ctx.fillStyle = 'rgba(5, 8, 24, 0.92)';
+          const r = 42;
+          const pad = 10;
           ctx.beginPath();
-          ctx.moveTo(r + 6, 8);
-          ctx.lineTo(314 - r, 8);
-          ctx.quadraticCurveTo(314, 8, 314, 8 + r);
-          ctx.lineTo(314, 68 - r);
-          ctx.quadraticCurveTo(314, 68, 314 - r, 68);
-          ctx.lineTo(r + 6, 68);
-          ctx.quadraticCurveTo(6, 68, 6, 68 - r);
-          ctx.lineTo(6, 8 + r);
-          ctx.quadraticCurveTo(6, 8, r + 6, 8);
+          ctx.moveTo(pad + r, pad);
+          ctx.lineTo(512 - pad - r, pad);
+          ctx.quadraticCurveTo(512 - pad, pad, 512 - pad, pad + r);
+          ctx.lineTo(512 - pad, 140 - pad - r);
+          ctx.quadraticCurveTo(512 - pad, 140 - pad, 512 - pad - r, 140 - pad);
+          ctx.lineTo(pad + r, 140 - pad);
+          ctx.quadraticCurveTo(pad, 140 - pad, pad, 140 - pad - r);
+          ctx.lineTo(pad, pad + r);
+          ctx.quadraticCurveTo(pad, pad, pad + r, pad);
           ctx.closePath();
           ctx.fill();
 
           ctx.strokeStyle = hexColor;
-          ctx.lineWidth = 5;
+          ctx.lineWidth = 8;
           ctx.stroke();
 
-          let label = String(text);
-          if (label.length > 13) label = label.slice(0, 12) + '…';
-          ctx.fillStyle = '#ffffff';
-          ctx.font = getCanvasThaiFont(32, 700);
+          let label = String(text || '').trim();
+          if (label.length > 16) label = label.slice(0, 15) + '…';
+
+          // Auto-fit HUGE bold Thai text cleanly inside the pill without clipping
+          let fontSize = 66;
+          ctx.font = getCanvasThaiFont(fontSize, 900);
+          const maxW = 456;
+          const measured = ctx.measureText(label).width;
+          if (measured > maxW && measured > 0) {
+            fontSize = Math.max(34, Math.floor(fontSize * (maxW / measured)));
+            ctx.font = getCanvasThaiFont(fontSize, 900);
+          }
+
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(label, 160, 39);
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 8;
+          ctx.strokeStyle = 'rgba(4, 6, 18, 0.95)';
+          ctx.strokeText(label, 256, 72);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(label, 256, 72);
 
           const tex = new THREE.CanvasTexture(c);
+          tex.minFilter = THREE.LinearFilter;
           const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
-          spr.scale.set(2.35, 0.56, 1);
-          spr.renderOrder = 10;
+          spr.scale.set(3.55, 0.98, 1);
+          spr.renderOrder = 12;
           return spr;
         }
 
@@ -4854,7 +4870,7 @@
 
           // Floating Nameplate Sprite
           const nameSprite = this._createNameSprite(racer.name, racer.colorCss);
-          nameSprite.position.set(0, 3.15, 0.25);
+          nameSprite.position.set(0, 3.45, 0.25);
           group.add(nameSprite);
 
           group.userData = { bodyRig, leftEar, rightEar, flameGroup, dizzyGroup, nameSprite };
@@ -4894,6 +4910,7 @@
           this.finishedOrder = [];
 
           this._clearRacerMeshes();
+          document.getElementById('race-mini-lb').style.display = 'block';
           document.getElementById('race-speedlines').classList.remove('active');
           document.getElementById('race-countdown-overlay').classList.remove('visible');
           document.getElementById('race-event-ticker').innerHTML = '';
@@ -5210,6 +5227,7 @@
 
         _enterPodiumMode() {
           this.phase = 'podium';
+          document.getElementById('race-mini-lb').style.display = 'none';
           document.getElementById('btn-race-results').style.display = 'inline-flex';
           document.getElementById('btn-race-start').style.display = 'inline-flex';
           document.getElementById('btn-race-start').disabled = false;
@@ -5471,89 +5489,106 @@
               }
             }
 
-            this._syncMeshPoolForLargeFields(sorted);
-            this._positionVisibleRabbits(dt);
+            if (this.phase === 'racing') {
+              this._syncMeshPoolForLargeFields(sorted);
+              this._positionVisibleRabbits(dt);
 
-            // Position floating 3D Gold Crown over #1 Leader
-            const leader = sorted[0];
-            if (leader && leader.mesh) {
-              this.leaderCrown.visible = true;
-              this.leaderCrown.position.set(
-                leader.mesh.position.x,
-                leader.mesh.position.y + 2.65 + Math.sin(this.time * 6) * 0.14,
-                leader.mesh.position.z
-              );
-              this.leaderCrown.rotation.y += rawDt * 2.8;
-            }
-
-            // Refresh Mini Leaderboard ~10 times/sec
-            if (!this._lbTick || this.time - this._lbTick > 0.1) {
-              this._lbTick = this.time;
-              this._updateMiniLeaderboard();
-            }
-
-            // Smart Broadcast Camera following leading pack along curved track
-            if (leader) {
-              const focusU = Math.max(0.02, Math.min(0.97, leader.u));
-              const pt = this.curve.getPointAt(focusU);
-              const tan = this.curve.getTangentAt(focusU).normalize();
-              const tanAhead = this.curve.getTangentAt(Math.min(0.995, focusU + 0.035)).normalize();
-              const up = new THREE.Vector3(0, 1, 0);
-              const right = new THREE.Vector3().crossVectors(tan, up).normalize();
-
-              let desiredPos, desiredLook;
-              if (this.camMode === 'side') {
-                desiredPos = pt.clone().addScaledVector(right, 15).addScaledVector(tan, 4).add(new THREE.Vector3(0, 7.5, 0));
-                desiredLook = pt.clone().addScaledVector(tan, 6).add(new THREE.Vector3(0, 1.5, 0));
-              } else if (this.camMode === 'top') {
-                desiredPos = pt.clone().addScaledVector(tan, -8).add(new THREE.Vector3(0, 32, 0));
-                desiredLook = pt.clone().addScaledVector(tan, 10);
-              } else {
-                // Dynamic auto-tracking camera: sweeps slightly behind/outside curves!
-                const curveTurn = tan.x * tanAhead.z - tan.z * tanAhead.x;
-                desiredPos = pt.clone()
-                  .addScaledVector(tan, -15.5)
-                  .addScaledVector(right, curveTurn * 18)
-                  .add(new THREE.Vector3(0, 9.2, 0));
-                desiredLook = pt.clone()
-                  .addScaledVector(tan, 12)
-                  .add(new THREE.Vector3(0, 1.8, 0));
+              // Position floating 3D Gold Crown over #1 Leader
+              const leader = sorted[0];
+              if (leader && leader.mesh) {
+                this.leaderCrown.visible = true;
+                this.leaderCrown.position.set(
+                  leader.mesh.position.x,
+                  leader.mesh.position.y + 2.65 + Math.sin(this.time * 6) * 0.14,
+                  leader.mesh.position.z
+                );
+                this.leaderCrown.rotation.y += rawDt * 2.8;
               }
 
-              this.camPosCurrent.lerp(desiredPos, Math.min(1, rawDt * 4.2));
-              this.camLookCurrent.lerp(desiredLook, Math.min(1, rawDt * 5.5));
-              this.camera.position.copy(this.camPosCurrent);
-              this.camera.lookAt(this.camLookCurrent);
+              // Refresh Mini Leaderboard ~10 times/sec
+              if (!this._lbTick || this.time - this._lbTick > 0.1) {
+                this._lbTick = this.time;
+                this._updateMiniLeaderboard();
+              }
 
-              // Subtle dynamic banking roll into corners
-              if (this.camMode === 'auto') {
-                const turnRoll = (tan.x * tanAhead.z - tan.z * tanAhead.x) * 0.22;
-                this.camera.rotation.z += turnRoll;
+              // Smart Broadcast Camera following leading pack along curved track
+              if (leader) {
+                const focusU = Math.max(0.02, Math.min(0.97, leader.u));
+                const pt = this.curve.getPointAt(focusU);
+                const tan = this.curve.getTangentAt(focusU).normalize();
+                const tanAhead = this.curve.getTangentAt(Math.min(0.995, focusU + 0.035)).normalize();
+                const up = new THREE.Vector3(0, 1, 0);
+                const right = new THREE.Vector3().crossVectors(tan, up).normalize();
+
+                let desiredPos, desiredLook;
+                if (this.camMode === 'side') {
+                  desiredPos = pt.clone().addScaledVector(right, 15).addScaledVector(tan, 4).add(new THREE.Vector3(0, 7.5, 0));
+                  desiredLook = pt.clone().addScaledVector(tan, 6).add(new THREE.Vector3(0, 1.5, 0));
+                } else if (this.camMode === 'top') {
+                  desiredPos = pt.clone().addScaledVector(tan, -8).add(new THREE.Vector3(0, 32, 0));
+                  desiredLook = pt.clone().addScaledVector(tan, 10);
+                } else {
+                  // Dynamic auto-tracking camera: sweeps slightly behind/outside curves!
+                  const curveTurn = tan.x * tanAhead.z - tan.z * tanAhead.x;
+                  desiredPos = pt.clone()
+                    .addScaledVector(tan, -15.5)
+                    .addScaledVector(right, curveTurn * 18)
+                    .add(new THREE.Vector3(0, 9.2, 0));
+                  desiredLook = pt.clone()
+                    .addScaledVector(tan, 12)
+                    .add(new THREE.Vector3(0, 1.8, 0));
+                }
+
+                this.camPosCurrent.lerp(desiredPos, Math.min(1, rawDt * 4.2));
+                this.camLookCurrent.lerp(desiredLook, Math.min(1, rawDt * 5.5));
+                this.camera.position.copy(this.camPosCurrent);
+                this.camera.lookAt(this.camLookCurrent);
+
+                // Subtle dynamic banking roll into corners
+                if (this.camMode === 'auto') {
+                  const turnRoll = (tan.x * tanAhead.z - tan.z * tanAhead.x) * 0.22;
+                  this.camera.rotation.z += turnRoll;
+                }
               }
             }
           } else if (this.phase === 'podium') {
-            // Animate happy bouncing winners on the 3D podium + fireworks
+            // Keep Top 3 winners firmly positioned & happily bouncing on the 3D podium pedestals!
             const top3 = this.finishedOrder.slice(0, 3);
             top3.forEach((r, idx) => {
-              if (!r.mesh) return;
+              if (!r.mesh || !this.podiumTops[idx]) return;
+              r.mesh.visible = true;
+              r.mesh.position.copy(this.podiumTops[idx]);
+              r.mesh.rotation.set(0, Math.PI, 0);
+              r.mesh.scale.setScalar(idx === 0 ? 1.28 : 1.15);
               const bounce = Math.abs(Math.sin(this.time * 5.5 + idx * 1.1)) * (idx === 0 ? 0.65 : 0.38);
               r.mesh.userData.bodyRig.position.y = bounce;
+              r.mesh.userData.bodyRig.rotation.set(0, 0, 0);
+              r.mesh.userData.flameGroup.visible = false;
+              r.mesh.userData.dizzyGroup.visible = false;
+              if (r.mesh.userData.nameSprite) r.mesh.userData.nameSprite.visible = true;
             });
             this.leaderCrown.rotation.y += rawDt * 2.5;
             if (top3[0]) {
-              this.leaderCrown.position.y = this.podiumTops[0].y + 2.85 + Math.abs(Math.sin(this.time * 5.5)) * 0.65;
+              this.leaderCrown.visible = true;
+              this.leaderCrown.position.set(
+                this.podiumTops[0].x,
+                this.podiumTops[0].y + 3.45 + Math.abs(Math.sin(this.time * 5.5)) * 0.65,
+                this.podiumTops[0].z
+              );
             }
 
-            // Orbit camera smoothly around 3D Podium
-            const angle = Math.sin(this.time * 0.45) * 0.42;
+            // Orbit camera smoothly around 3D Podium (auto-pulls back on vertical phones so all 3 pedestals fit!)
+            const isPortrait = this.camera.aspect < 0.85;
+            const pDist = isPortrait ? 27.5 : 19.0;
+            const angle = Math.sin(this.time * 0.45) * (isPortrait ? 0.28 : 0.42);
             const targetPos = new THREE.Vector3(
-              this.podiumOrigin.x + Math.sin(angle) * 18.5,
-              this.podiumOrigin.y + 7.2,
-              this.podiumOrigin.z - Math.cos(angle) * 18.5
+              this.podiumOrigin.x + Math.sin(angle) * pDist,
+              this.podiumOrigin.y + (isPortrait ? 8.6 : 7.4),
+              this.podiumOrigin.z - Math.cos(angle) * pDist
             );
-            const targetLook = new THREE.Vector3(this.podiumOrigin.x, this.podiumOrigin.y + 3.4, this.podiumOrigin.z);
-            this.camPosCurrent.lerp(targetPos, Math.min(1, rawDt * 2.6));
-            this.camLookCurrent.lerp(targetLook, Math.min(1, rawDt * 3.0));
+            const targetLook = new THREE.Vector3(this.podiumOrigin.x, this.podiumOrigin.y + (isPortrait ? 2.4 : 3.5), this.podiumOrigin.z);
+            this.camPosCurrent.lerp(targetPos, Math.min(1, rawDt * 2.8));
+            this.camLookCurrent.lerp(targetLook, Math.min(1, rawDt * 3.2));
             this.camera.position.copy(this.camPosCurrent);
             this.camera.lookAt(this.camLookCurrent);
 
@@ -5905,16 +5940,19 @@
           const gap = rank === 1 ? 'WINNER' : `+${(r.finishTime - firstTime).toFixed(2)}s`;
           const medal = rank === 1 ? '🥇' : (rank === 2 ? '🥈' : (rank === 3 ? '🥉' : `#${rank}`));
           const targetBadge = rank === targetRank
-            ? `<span style="margin-left:6px;padding:2px 7px;border-radius:99px;background:rgba(255,46,151,0.28);border:1px solid var(--magenta);font-size:0.7rem;color:#fff;">🎯 เป้าหมาย</span>`
+            ? `<span style="display:inline-flex;align-items:center;gap:3px;white-space:nowrap;flex-shrink:0;padding:2px 8px;border-radius:999px;background:rgba(255,46,151,0.28);border:1px solid var(--magenta);font-size:0.7rem;font-weight:700;color:#fff;line-height:1.3;">🎯 เป้าหมาย</span>`
             : '';
           html += `<tr class="${rank <= 3 ? 'top3' : ''}">
-            <td style="font-family:'Orbitron',sans-serif;color:${rank === 1 ? 'var(--gold)' : '#fff'};">${medal}</td>
+            <td style="font-family:'Orbitron',sans-serif;color:${rank === 1 ? 'var(--gold)' : '#fff'};white-space:nowrap;">${medal}</td>
             <td>
-              <span class="racer-dot" style="display:inline-block;margin-right:7px;background:${r.colorCss};color:${r.colorCss};vertical-align:middle;"></span>
-              ${escapeHtml(r.name)}${targetBadge}
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="racer-dot" style="background:${r.colorCss};color:${r.colorCss};flex-shrink:0;"></span>
+                <span style="word-break:keep-all;">${escapeHtml(r.name)}</span>
+                ${targetBadge}
+              </div>
             </td>
-            <td style="text-align:right;font-family:'Orbitron',monospace;color:var(--cyan);">${r.finishTime.toFixed(2)}s</td>
-            <td style="text-align:right;font-family:'Orbitron',monospace;color:var(--text-muted);font-size:0.78rem;">${gap}</td>
+            <td style="text-align:right;font-family:'Orbitron',monospace;color:var(--cyan);white-space:nowrap;">${r.finishTime.toFixed(2)}s</td>
+            <td style="text-align:right;font-family:'Orbitron',monospace;color:var(--text-muted);font-size:0.78rem;white-space:nowrap;">${gap}</td>
           </tr>`;
         });
         tbody.innerHTML = html || `<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:18px;">ไม่พบชื่อที่ค้นหา</td></tr>`;
