@@ -75,14 +75,15 @@
       top: 0;
       left: 0;
       right: 0;
-      height: var(--nav-h);
+      min-height: var(--nav-h);
       z-index: 400;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 0 18px;
-      background: linear-gradient(180deg, rgba(7, 11, 28, 0.92) 0%, rgba(7, 11, 28, 0.76) 100%);
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 10px;
+      padding: 8px 16px;
+      background: linear-gradient(180deg, rgba(7, 11, 28, 0.94) 0%, rgba(7, 11, 28, 0.8) 100%);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(255, 209, 102, 0.22);
@@ -94,20 +95,21 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      flex-shrink: 1;
     }
 
     .brand-badge {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       padding: 5px 11px;
       border-radius: 999px;
       background: linear-gradient(135deg, rgba(255, 209, 102, 0.16), rgba(255, 46, 151, 0.14));
       border: 1px solid rgba(255, 209, 102, 0.38);
-      font-family: 'Orbitron', sans-serif;
+      font-family: 'Prompt', 'Orbitron', sans-serif;
       font-weight: 800;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
       color: var(--gold);
       white-space: nowrap;
       flex-shrink: 0;
@@ -121,19 +123,20 @@
       border-radius: 12px;
       padding: 4px;
       gap: 4px;
+      flex-shrink: 0;
     }
 
     .game-tab-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       border: none;
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: 9px;
       cursor: pointer;
       transition: all 0.22s ease;
@@ -157,30 +160,41 @@
       box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
     }
 
-    /* Countdown Clock (Center) */
-    .nav-center {
+    /* Side Countdown Clock Chip (clickable to expand fullscreen!) */
+    .nav-right-cluster {
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 0;
+      flex-shrink: 0;
     }
 
     #countdown-box {
-      display: flex;
-      flex-direction: column;
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 4px 18px;
-      border-radius: 14px;
-      background: rgba(5, 9, 24, 0.72);
-      border: 1px solid rgba(0, 240, 255, 0.28);
-      box-shadow: inset 0 0 16px rgba(0, 240, 255, 0.08), 0 0 20px rgba(0, 240, 255, 0.14);
-      min-width: 240px;
-      cursor: default;
+      gap: 10px;
+      padding: 5px 13px;
+      border-radius: 12px;
+      background: rgba(5, 9, 24, 0.78);
+      border: 1px solid rgba(0, 240, 255, 0.32);
+      box-shadow: inset 0 0 14px rgba(0, 240, 255, 0.08), 0 0 16px rgba(0, 240, 255, 0.14);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      color: inherit;
+      text-align: left;
+    }
+
+    #countdown-box:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 22px rgba(255, 209, 102, 0.32);
+      transform: translateY(-1px);
     }
 
     #countdown-box.celebrating {
-      border-color: rgba(255, 209, 102, 0.65);
-      box-shadow: inset 0 0 18px rgba(255, 209, 102, 0.2), 0 0 28px rgba(255, 209, 102, 0.35);
+      border-color: rgba(255, 209, 102, 0.72);
+      box-shadow: inset 0 0 18px rgba(255, 209, 102, 0.2), 0 0 28px rgba(255, 209, 102, 0.38);
       animation: glowPulse 1.8s ease-in-out infinite;
     }
 
@@ -189,32 +203,205 @@
       50% { box-shadow: inset 0 0 26px rgba(255, 46, 151, 0.26), 0 0 36px rgba(255, 209, 102, 0.55); }
     }
 
+    .countdown-text-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.15;
+    }
+
     .countdown-label {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.6rem;
+      font-family: 'Prompt', 'Orbitron', sans-serif;
+      font-size: 0.62rem;
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.06em;
       color: var(--gold);
-      text-transform: uppercase;
-      line-height: 1.1;
+      white-space: nowrap;
     }
 
     #countdown-digits {
       font-family: 'Orbitron', monospace;
-      font-size: 1.25rem;
+      font-size: 1.02rem;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: #ffffff;
-      text-shadow: 0 0 10px rgba(0, 240, 255, 0.8), 0 0 24px rgba(0, 240, 255, 0.35);
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.75);
       font-variant-numeric: tabular-nums;
-      line-height: 1.25;
       white-space: nowrap;
     }
 
     #countdown-box.celebrating #countdown-digits {
       color: var(--gold);
-      font-size: 1.05rem;
-      text-shadow: 0 0 14px rgba(255, 209, 102, 0.9), 0 0 28px rgba(255, 46, 151, 0.6);
+      font-size: 0.9rem;
+      text-shadow: 0 0 14px rgba(255, 209, 102, 0.9);
+    }
+
+    .countdown-expand-hint {
+      font-size: 0.72rem;
+      color: var(--cyan);
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+
+    /* Fullscreen Countdown Modal */
+    .big-clock-digits {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2.6rem, 11vw, 5.4rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      text-shadow: 0 0 26px rgba(0, 240, 255, 0.9), 0 0 60px rgba(255, 46, 151, 0.45);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      margin: 8px 0;
+    }
+
+    .big-clock-digits.celebrating {
+      font-family: 'Prompt', 'Orbitron', sans-serif;
+      font-size: clamp(1.9rem, 7vw, 3.6rem);
+      color: var(--gold);
+      text-shadow: 0 0 32px rgba(255, 209, 102, 0.95), 0 0 70px rgba(255, 46, 151, 0.6);
+    }
+
+    /* Fullscreen 3D Countdown Stage Overlay */
+    #countdown-modal.fullscreen-3d {
+      padding: 0;
+      background: radial-gradient(circle at 50% 45%, #11183b 0%, #040714 75%);
+      backdrop-filter: none;
+    }
+
+    .cd3d-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    #countdown-3d-host {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    #countdown-3d-host canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    .cd3d-hud {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: max(14px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+      z-index: 10;
+    }
+
+    .cd3d-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cd3d-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cd3d-controls-bar {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      background: rgba(8, 13, 34, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 209, 102, 0.34);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .lang-toggle {
+      pointer-events: auto;
+      display: inline-flex;
+      padding: 4px;
+      gap: 4px;
+      border-radius: 12px;
+      background: rgba(8, 13, 34, 0.8);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn.active {
+      color: #06101e;
+      background: linear-gradient(135deg, var(--gold), #ff9f1c);
+      box-shadow: 0 0 14px rgba(255, 209, 102, 0.45);
+    }
+
+    .cd3d-status-sub {
+      font-size: 0.84rem;
+      color: #d6e4ff;
+      background: rgba(5, 9, 24, 0.68);
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+    }
+
+    .year-picker-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255, 209, 102, 0.1), rgba(0, 240, 255, 0.08));
+      border: 1px solid rgba(255, 209, 102, 0.34);
+    }
+
+    .year-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .year-input {
+      width: 78px;
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--gold);
+      background: rgba(5, 9, 24, 0.85);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      border-radius: 8px;
+      padding: 4px 6px;
+      outline: none;
+      user-select: text;
     }
 
     /* Right Nav Controls */
@@ -222,7 +409,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 8px;
+      gap: 7px;
     }
 
     .volume-group {
@@ -417,19 +604,16 @@
       box-shadow: 0 0 14px rgba(255, 209, 102, 0.25);
     }
 
-    /* Live Pointer Readout (Wheel) */
+    /* Live Pointer Readout (Wheel) - clean flow below top bar, never overlaps buttons */
     #wheel-live-readout {
-      position: absolute;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
+      align-self: center;
       pointer-events: none;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      z-index: 25;
-      max-width: min(440px, 82vw);
+      margin-top: 6px;
+      max-width: min(500px, 94vw);
     }
 
     .pointer-pill {
@@ -1467,27 +1651,48 @@
       }
     }
 
-    /* Mobile Portrait & Landscape: Compact Header & Popup Modal for Settings */
+    /* Mobile Portrait & Landscape: Clean 2-Row Header (ZERO overlap!) & Popup Modal */
     @media (max-width: 767px) {
-      :root { --nav-h: 58px; }
+      :root { --nav-h: 96px; }
       #top-nav {
-        padding: 0 10px;
+        flex-wrap: wrap;
+        padding: 7px 10px 6px;
         gap: 6px;
-        grid-template-columns: auto 1fr auto;
       }
+      .nav-left {
+        flex: 1 1 auto;
+        justify-content: flex-start;
+      }
+      .nav-right-cluster {
+        flex: 0 0 auto;
+        display: contents;
+      }
+      .nav-right {
+        order: 2;
+        gap: 5px;
+      }
+      #countdown-box {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        padding: 4px 12px;
+        gap: 8px;
+        border-radius: 10px;
+      }
+      .countdown-text-col {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+      }
+      .countdown-label { font-size: 0.68rem; letter-spacing: 0.02em; }
+      #countdown-digits { font-size: 0.96rem; }
+      #countdown-box.celebrating #countdown-digits { font-size: 0.84rem; }
       .game-tab-btn {
         padding: 6px 9px;
         font-size: 0.76rem;
         gap: 4px;
       }
       .game-tab-btn .tab-long { display: none; }
-      #countdown-box {
-        min-width: 0;
-        padding: 3px 10px;
-      }
-      .countdown-label { font-size: 0.5rem; letter-spacing: 0.1em; }
-      #countdown-digits { font-size: 0.88rem; }
-      #countdown-box.celebrating #countdown-digits { font-size: 0.78rem; }
       .volume-group #volume-slider { display: none; }
       .volume-group { padding: 0; border: none; background: transparent; }
       .icon-btn { height: 34px; min-width: 34px; padding: 0 8px; font-size: 0.78rem; }
@@ -1515,10 +1720,11 @@
         pointer-events: auto;
       }
 
-      .stage-hud { padding: 10px 10px 16px; }
-      #wheel-live-readout { top: 56px; }
-      .pointer-pill { font-size: 0.9rem; padding: 5px 15px; }
-      .mode-pill { font-size: 0.74rem; padding: 6px 9px; }
+      .stage-hud { padding: 8px 10px 14px; }
+      .hud-top { gap: 6px; flex-wrap: nowrap; align-items: center; }
+      .pointer-pill { font-size: 0.88rem; padding: 5px 14px; }
+      .mode-pill { font-size: 0.73rem; padding: 5px 8px; }
+      #btn-wheel-shuffle { padding: 7px 10px; font-size: 0.76rem; }
       #race-mini-lb { width: 175px; padding: 8px 10px; }
       .mini-lb-row { font-size: 0.72rem; padding: 3px 5px; }
       #race-event-ticker { top: auto; bottom: 96px; }
@@ -1528,7 +1734,9 @@
 
     /* Mobile Landscape compact tuning */
     @media (max-height: 500px) and (orientation: landscape) {
-      :root { --nav-h: 48px; }
+      :root { --nav-h: 54px; }
+      #top-nav { flex-wrap: nowrap; }
+      #countdown-box { width: auto; order: 2; }
       .stage-hud { padding: 8px 12px 10px; }
       .btn-primary-neon { padding: 9px 22px; font-size: 0.92rem; }
       #race-mini-lb { width: 175px; }
@@ -1567,34 +1775,40 @@
   <!-- ================= TOP NAVIGATION BAR ================= -->
   <header id="top-nav">
     <div class="nav-left">
-      <div class="brand-badge">✨ NY 2027</div>
+      <div id="brand-year-badge" class="brand-badge">✨ ปีใหม่ 2570</div>
       <nav class="game-switcher" aria-label="สลับเกม 3D">
         <button id="btn-game-wheel" class="game-tab-btn active" data-game="wheel" type="button">
-          <span>🎡</span><span>3D Lucky Wheel</span>
+          <span>🎡</span><span>วงล้อ<span class="tab-long"> 3D Lucky Wheel</span></span>
         </button>
         <button id="btn-game-race" class="game-tab-btn" data-game="race" type="button">
-          <span>🐇</span><span>3D <span class="tab-long">Curved </span>Rabbit Race</span>
+          <span>🐇</span><span>วิ่งกระต่าย<span class="tab-long"> 3D Rabbit Race</span></span>
         </button>
       </nav>
     </div>
 
-    <div class="nav-center">
-      <div id="countdown-box" title="นับถอยหลังสู่ปีใหม่ 1 มกราคม 2027 เวลา 00:00:00">
-        <span id="countdown-label" class="countdown-label">COUNTDOWN TO 2027</span>
-        <span id="countdown-digits">00 : 00 : 00</span>
-      </div>
-    </div>
-
-    <div class="nav-right">
-      <div class="volume-group">
-        <button id="btn-sound" class="icon-btn no-border" type="button" title="เปิด/ปิดเสียง" aria-label="เปิดหรือปิดเสียง">🔊</button>
-        <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.75" aria-label="ปรับระดับเสียง" />
-      </div>
-      <button id="btn-fullscreen" class="icon-btn" type="button" title="ขยายเต็มจอ (Fullscreen)" aria-label="ขยายเต็มจอ">⛶</button>
-      <button id="btn-settings" class="icon-btn" type="button" title="ตั้งค่าและรายชื่อ" aria-label="เปิดแผงรายชื่อและตั้งค่า">
-        <span>⚙️</span><span class="btn-label-hide">รายชื่อ</span>
-        <span id="badge-player-count" class="pill-badge">0</span>
+    <div class="nav-right-cluster">
+      <button id="countdown-box" type="button" title="แตะเพื่อขยายจอนับถอยหลังเต็มจอ หรือเปลี่ยนปี พ.ศ.">
+        <span class="countdown-text-col">
+          <span id="countdown-label" class="countdown-label">⏱️ นับถอยหลัง พ.ศ. 2570</span>
+          <span id="countdown-digits">00 : 00 : 00</span>
+        </span>
+        <span class="countdown-expand-hint">⤢ จอใหญ่</span>
       </button>
+
+      <div class="nav-right">
+        <div class="volume-group">
+          <button id="btn-sound" class="icon-btn no-border" type="button" title="เปิด/ปิดเสียง" aria-label="เปิดหรือปิดเสียง">🔊</button>
+          <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.75" aria-label="ปรับระดับเสียง" />
+        </div>
+        <button id="btn-guide" class="icon-btn" type="button" title="คู่มือวิธีตั้งค่าและวิธีเล่น" aria-label="วิธีตั้งค่าและวิธีเล่น">
+          <span>❓</span><span class="btn-label-hide">วิธีเล่น</span>
+        </button>
+        <button id="btn-fullscreen" class="icon-btn" type="button" title="ขยายเต็มจอ (Fullscreen)" aria-label="ขยายเต็มจอ">⛶</button>
+        <button id="btn-settings" class="icon-btn" type="button" title="ตั้งค่า กติกา รายชื่อ และปี พ.ศ." aria-label="เปิดแผงตั้งค่า">
+          <span>⚙️</span><span class="btn-label-hide">ตั้งค่า</span>
+          <span id="badge-player-count" class="pill-badge">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -1605,19 +1819,21 @@
       <div id="wheel-stage" class="game-stage active">
         <div id="wheel-canvas-host" class="canvas-host"></div>
 
-        <div id="wheel-live-readout">
-          <div id="wheel-pointer-pill" class="pointer-pill">🎯 พร้อมหมุนวงล้อกติกาปาร์ตี้ 2027</div>
-          <div id="wheel-combo-banner" class="combo-banner"></div>
-        </div>
-
         <div class="stage-hud">
-          <div class="hud-top">
-            <div class="mode-pills" role="tablist" aria-label="โหมดวงล้อกติกา">
-              <button class="mode-pill active" data-wmode="rules" type="button">🍻 วงล้อกติกาปาร์ตี้</button>
-              <button class="mode-pill" data-wmode="combo" type="button">⚡ คอมโบ (สุ่มคน → กติกา)</button>
+          <div style="display:flex;flex-direction:column;width:100%;">
+            <div class="hud-top">
+              <div class="mode-pills" role="tablist" aria-label="โหมดวงล้อกติกา">
+                <button class="mode-pill active" data-wmode="rules" type="button">🍻 วงล้อกติกา</button>
+                <button class="mode-pill" data-wmode="combo" type="button">⚡ คอมโบ</button>
+              </div>
+              <div style="display:flex;gap:8px;pointer-events:auto;">
+                <button id="btn-wheel-shuffle" class="btn-glass" type="button" title="สลับลำดับกติกาบนวงล้อ">🔀 สลับช่อง</button>
+              </div>
             </div>
-            <div style="display:flex;gap:8px;pointer-events:auto;">
-              <button id="btn-wheel-shuffle" class="btn-glass" type="button" title="สลับลำดับกติกาบนวงล้อ">🔀 สลับช่อง</button>
+
+            <div id="wheel-live-readout">
+              <div id="wheel-pointer-pill" class="pointer-pill">🎯 พร้อมหมุนวงล้อกติกาปาร์ตี้ 2570</div>
+              <div id="wheel-combo-banner" class="combo-banner"></div>
             </div>
           </div>
 
@@ -1687,8 +1903,22 @@
     <div id="drawer-backdrop"></div>
     <aside id="side-panel" aria-label="แผงจัดการรายชื่อ กติกา และประวัติผู้ชนะ">
       <div class="panel-header">
-        <div class="panel-title">🎛️ จัดการปาร์ตี้ 2027</div>
+        <div id="panel-year-title" class="panel-title">🎛️ จัดการปาร์ตี้ พ.ศ. 2570</div>
         <button id="btn-close-panel" class="icon-btn" type="button" title="ซ่อน/ปิดแผง">✕</button>
+      </div>
+
+      <div style="padding:10px 14px 4px;">
+        <div class="year-picker-box">
+          <div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--gold);">🗓️ ปีใหม่เป้าหมาย (พ.ศ.)</div>
+            <div id="year-ad-hint" style="font-size:0.68rem;color:var(--text-muted);">ค.ศ. 2027 • เปลี่ยนใช้ปีหน้าได้</div>
+          </div>
+          <div class="year-stepper">
+            <button id="btn-year-minus" class="btn-sm" type="button" aria-label="ลดปี พ.ศ.">−</button>
+            <input id="input-year-be" class="year-input" type="number" min="2568" max="2650" value="2570" aria-label="ปี พ.ศ." />
+            <button id="btn-year-plus" class="btn-sm gold" type="button" aria-label="เพิ่มปี พ.ศ.">+</button>
+          </div>
+        </div>
       </div>
 
       <div class="mobile-audio-row">
@@ -1856,6 +2086,99 @@
     </div>
   </div>
 
+  <!-- ================= FULLSCREEN 3D NEW YEAR COUNTDOWN STAGE ================= -->
+  <div id="countdown-modal" class="modal-overlay fullscreen-3d" role="dialog" aria-modal="true" aria-labelledby="big-clock-title">
+    <div class="cd3d-shell">
+      <div id="countdown-3d-host"></div>
+
+      <div class="cd3d-hud">
+        <div class="cd3d-top">
+          <div class="glass-chip" style="padding:7px 14px;display:flex;align-items:center;gap:8px;">
+            <span>🎆</span>
+            <span id="big-clock-title" style="font-family:'Prompt','Orbitron',sans-serif;font-weight:800;font-size:0.86rem;color:var(--gold);">นับถอยหลัง 3D สู่ปีใหม่ พ.ศ. 2570</span>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:auto;">
+            <div class="lang-toggle" role="group" aria-label="เลือกภาษานับถอยหลัง 10-1">
+              <button class="lang-btn active" data-cdlang="th" type="button">🇹🇭 ภาษาไทย</button>
+              <button class="lang-btn" data-cdlang="en" type="button">🇬🇧 English</button>
+            </div>
+            <button id="btn-close-countdown-modal" class="btn-glass" type="button">✕ กลับไปเล่นเกม</button>
+          </div>
+        </div>
+
+        <div class="cd3d-bottom">
+          <div id="big-clock-sub" class="cd3d-status-sub">เป้าหมาย: 1 มกราคม พ.ศ. 2570 (ค.ศ. 2027) เวลา 00:00:00 • นับเสียงอัตโนมัติ 10 วินาทีสุดท้าย</div>
+          <div class="cd3d-controls-bar">
+            <div class="year-stepper">
+              <button id="btn-modal-year-minus" class="btn-sm" type="button">◀ ปีก่อน</button>
+              <span id="modal-year-display" style="font-family:'Prompt',sans-serif;font-weight:800;color:var(--gold);padding:0 10px;font-size:0.9rem;">พ.ศ. 2570 (2027)</span>
+              <button id="btn-modal-year-plus" class="btn-sm" type="button">ปีถัดไป ▶</button>
+            </div>
+            <button id="btn-cd3d-demo" class="btn-primary-neon cyan-theme" type="button" style="padding:10px 20px;font-size:0.92rem;">🎬 ทดสอบนับ 10 → 0</button>
+            <button id="btn-test-firework" class="btn-primary-neon" type="button" style="padding:10px 18px;font-size:0.92rem;">🎆 จุดพลุ!</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HOW TO PLAY & SETUP GUIDE MODAL ================= -->
+  <div id="guide-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="guide-heading">
+    <div class="modal-card wide" style="border-color:rgba(255,209,102,0.52);">
+      <div class="results-header">
+        <div>
+          <h2 id="guide-heading" style="font-size:1.15rem;color:var(--gold);display:flex;align-items:center;gap:8px;">📖 คู่มือวิธีตั้งค่า &amp; วิธีเล่นเกมปาร์ตี้ 3D</h2>
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">เล่นได้ทันทีบนมือถือ iPhone/Android, iPad, คอมพิวเตอร์ และขึ้นจอทีวี</div>
+        </div>
+        <button id="btn-close-guide-x" class="icon-btn" type="button" aria-label="ปิดคู่มือ">✕</button>
+      </div>
+
+      <div class="results-scroll" style="display:flex;flex-direction:column;gap:12px;padding:16px 20px;line-height:1.6;">
+        <div class="log-card" style="border-color:rgba(0,240,255,0.32);">
+          <div style="font-weight:800;color:var(--cyan);font-size:0.95rem;margin-bottom:4px;">⚙️ 1. วิธีตั้งค่าก่อนเริ่มปาร์ตี้</div>
+          <ul style="padding-left:18px;font-size:0.84rem;color:#e5eeff;display:flex;flex-direction:column;gap:4px;">
+            <li><strong>เปลี่ยนปี พ.ศ. (ใช้เล่นปีหน้าได้ทุกปี):</strong> กดปุ่ม <strong>⚙️ ตั้งค่า</strong> ด้านบนขวา แล้วปรับ <strong>🗓️ ปีใหม่เป้าหมาย (พ.ศ.)</strong> ด้วยปุ่ม <code>−</code> / <code>+</code> หรือพิมพ์เลขปี พ.ศ. ได้เลย (ระบบอัปเดตทั้งนาฬิกา, โลโก้กลางวงล้อ 3D และซุ้มเส้นชัย 3D อัตโนมัติ)</li>
+            <li><strong>เพิ่มกติกาบนวงล้อ (ไม่จำกัด):</strong> ไปที่แท็บ <strong>🎯 กติกา</strong> มีกติกาพื้นฐานให้ 10 ข้อ (หมดแก้ว, ให้คนทางซ้ายกิน ฯลฯ) สามารถพิมพ์เพิ่มทีละข้อ หรือก๊อปปี้วางทีละหลายบรรทัดแล้วกด <strong>💾 บันทึกกติกาทั้งหมด</strong></li>
+            <li><strong>เพิ่มรายชื่อผู้ร่วมงาน (ไม่จำกัด):</strong> ไปที่แท็บ <strong>👥 รายชื่อ</strong> ก๊อปปี้รายชื่อวางทีละหลายร้อย/พันบรรทัดได้เลย ข้อมูลทั้งหมดบันทึกอัตโนมัติในเครื่อง (รีเฟรชไม่หาย) และเลือกเปิด <strong>✂️ ตัดชื่อผู้ชนะออกอัตโนมัติ</strong> ได้</li>
+            <li><strong>ระบบเสียงบน iPhone / มือถือ:</strong> แตะหน้าจอหรือปุ่มใดก็ได้ 1 ครั้งเพื่อปลดล็อกเสียงเอฟเฟกต์ (ปรับความดังหรือปิดเสียงได้ที่ปุ่ม <strong>🔊</strong>)</li>
+          </ul>
+        </div>
+
+        <div class="log-card" style="border-color:rgba(255,209,102,0.36);">
+          <div style="font-weight:800;color:var(--gold);font-size:0.95rem;margin-bottom:4px;">🎡 2. วิธีเล่นเกม 3D Lucky Wheel (วงล้อกติกาปาร์ตี้)</div>
+          <ul style="padding-left:18px;font-size:0.84rem;color:#e5eeff;display:flex;flex-direction:column;gap:4px;">
+            <li><strong>โหมด 🍻 วงล้อกติกา (ค่าเริ่มต้น):</strong> กดปุ่ม <strong>🎡 หมุนวงล้อกติกา!</strong> วงล้อ 3D จะหมุนพร้อมเสียงสลัก ช่วงใกล้หยุดกล้องจะซูมเข้าหาเข็มชี้พร้อมป้ายไฮไลต์ขนาดใหญ่ชัดเจน แล้วเด้งการ์ดสรุปกติกาที่ได้พร้อมพลุฉลอง</li>
+            <li><strong>โหมด ⚡ คอมโบ (สุ่มคน → กติกา):</strong> สเต็ปที่ 1 สุ่มชื่อผู้โชคดีจากรายชื่อก่อน แล้ววงล้อจะพลิก 3D ไปหน้ากติกาให้หมุนคำสั่งต่อทันที</li>
+            <li>กด <strong>🔀 สลับช่อง</strong> เพื่อสุ่มสลับตำแหน่งช่องบนวงล้อได้ทุกเมื่อ</li>
+          </ul>
+        </div>
+
+        <div class="log-card" style="border-color:rgba(255,46,151,0.38);">
+          <div style="font-weight:800;color:#ff7cc0;font-size:0.95rem;margin-bottom:4px;">🐇 3. วิธีเล่นเกม 3D Curved Rabbit Race (วิ่งกระต่ายสนามโค้ง)</div>
+          <ul style="padding-left:18px;font-size:0.84rem;color:#e5eeff;display:flex;flex-direction:column;gap:4px;">
+            <li><strong>กำหนดอันดับคนได้กิน / รับรางวัลก่อนเริ่มแข่ง:</strong> ที่แถบ <strong>🎯 คนที่ได้กิน/รับรางวัล</strong> ด้านล่าง เลือกได้ทันทีว่าจะให้ <strong>🥇 ที่ 1</strong>, <strong>🥈 ที่ 2</strong>, <strong>🥉 ที่ 3</strong>, <strong>🐢 อันดับสุดท้าย</strong> หรือพิมพ์เลขอันดับเอง (เช่น #5) พร้อมแก้ข้อความรางวัลได้</li>
+            <li>กด <strong>🏁 เริ่มแข่งกระต่าย!</strong> ฟังเสียงนับถอยหลัง 3-2-1-ปัง! ลุ้นกระต่ายวิ่งผ่านโค้งหักศอกพร้อมอีเวนต์พลิกเกม (⚡ เทอร์โบ, 💨 ดริฟต์บาน, 💫 สะดุดดาวขึ้นหัว, ❄️ ลมหนาวพัดกลุ่มท้าย) และ Slow-Mo จับภาพ Photo Finish</li>
+            <li><strong>เด้งจอใหญ่ทันที:</strong> เมื่อกระต่ายเข้าเส้นชัยตรงกับอันดับที่กำหนดไว้ หน้าจอใหญ่ <strong>Mega Spotlight</strong> จะเด้งประกาศชื่อทันที จากนั้นดู <strong>โพเดียม 3D</strong> และกดดู <strong>🏆 ตารางอันดับครบทุกคน</strong> (ตั้งแต่ที่ 1 จนถึงคนสุดท้าย) ได้เลย</li>
+          </ul>
+        </div>
+
+        <div class="log-card" style="border-color:rgba(46,229,157,0.38);">
+          <div style="font-weight:800;color:var(--success);font-size:0.95rem;margin-bottom:4px;">🎆 4. วิธีใช้จอนับถอยหลัง 3D เต็มจอ &amp; เสียงนับ 10 → 0</div>
+          <ul style="padding-left:18px;font-size:0.84rem;color:#e5eeff;display:flex;flex-direction:column;gap:4px;">
+            <li>แตะที่กล่อง <strong>⏱️ นับถอยหลัง พ.ศ.</strong> บนแถบเมนูเมื่อไหร่ก็ได้ (โดยเฉพาะตอนใกล้เที่ยงคืน!) เพื่อเปิด <strong>ฉากนับถอยหลัง 3D เต็มหน้าจอ</strong></li>
+            <li>เลือกเสียงพากย์นับถอยหลังได้ 2 ภาษา: <strong>🇹🇭 ภาษาไทย</strong> (สิบ, เก้า, แปด... หนึ่ง, สวัสดีปีใหม่!) หรือ <strong>🇬🇧 English</strong> (Ten, Nine, Eight... One, Happy New Year!)</li>
+            <li>กดปุ่ม <strong>🎬 ทดสอบนับ 10 → 0</strong> เพื่อซ้อมนับถอยหลัง 3D + เสียงพากย์ + พลุ 3D ได้ทันที หรือเปิดค้างไว้รอเที่ยงคืนจริงได้เลยครับ</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-close-guide" class="btn-primary-neon" type="button">✅ เข้าใจแล้ว เริ่มสนุกกันเลย!</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast-notify" class="toast-notify"></div>
 
   <script>
@@ -1902,10 +2225,42 @@
         muted: false,
         volume: 0.75,
         wheelMode: 'rules', // 'rules' | 'combo'
+        targetYearBE: 2570, // พ.ศ. 2570 = ค.ศ. 2027 (editable for future years!)
+        countdownLang: 'th', // 'th' | 'en'
         comboSelectedPlayer: null,
         panelOpenMobile: false,
         panelCollapsedDesktop: false
       };
+
+      function getTargetADYear() {
+        return Math.max(2025, (parseInt(state.targetYearBE, 10) || 2570) - 543);
+      }
+
+      // iOS Safari FOIT guard: only use webfont in Canvas once its Thai subset is verified loaded,
+      // otherwise draw immediately with crisp native iOS/Android/Desktop Thai system fonts!
+      function getCanvasThaiFont(sizePx, weight = 700) {
+        let usePrompt = false;
+        try {
+          if (document.fonts && typeof document.fonts.check === 'function') {
+            usePrompt = document.fonts.check(`${weight} ${sizePx}px "Prompt"`, 'หมดแก้ว');
+          }
+        } catch (e) {}
+        return usePrompt
+          ? `${weight} ${sizePx}px "Prompt", -apple-system, "Thonburi", "Sukhumvit Set", sans-serif`
+          : `${weight} ${sizePx}px -apple-system, "Thonburi", "Sukhumvit Set", "Noto Sans Thai", "Segoe UI", sans-serif`;
+      }
+
+      function getCanvasDisplayFont(sizePx, weight = 900) {
+        let useOrbitron = false;
+        try {
+          if (document.fonts && typeof document.fonts.check === 'function') {
+            useOrbitron = document.fonts.check(`${weight} ${sizePx}px "Orbitron"`, '2570');
+          }
+        } catch (e) {}
+        return useOrbitron
+          ? `${weight} ${sizePx}px "Orbitron", -apple-system, sans-serif`
+          : `${weight} ${sizePx}px -apple-system, "SF Pro Display", "Segoe UI", sans-serif`;
+      }
 
       function loadState() {
         try {
@@ -1920,6 +2275,10 @@
           if (typeof parsed.muted === 'boolean') state.muted = parsed.muted;
           if (typeof parsed.volume === 'number' && !isNaN(parsed.volume)) state.volume = Math.max(0, Math.min(1, parsed.volume));
           if (['rules', 'combo'].includes(parsed.wheelMode)) state.wheelMode = parsed.wheelMode;
+          if (typeof parsed.targetYearBE === 'number' && parsed.targetYearBE >= 2568 && parsed.targetYearBE <= 2650) {
+            state.targetYearBE = Math.round(parsed.targetYearBE);
+          }
+          if (['th', 'en'].includes(parsed.countdownLang)) state.countdownLang = parsed.countdownLang;
         } catch (err) {
           console.warn('Could not load saved state:', err);
         }
@@ -1935,7 +2294,9 @@
             autoRemoveWinner: state.autoRemoveWinner,
             muted: state.muted,
             volume: state.volume,
-            wheelMode: state.wheelMode
+            wheelMode: state.wheelMode,
+            targetYearBE: state.targetYearBE,
+            countdownLang: state.countdownLang
           };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         } catch (err) {
@@ -2417,45 +2778,150 @@
       const confetti = new ConfettiFX(document.getElementById('confetti-canvas'));
 
       /* ================================================================
-         4. REAL-TIME NEW YEAR 2027 COUNTDOWN CLOCK
+         4. REAL-TIME EDITABLE NEW YEAR COUNTDOWN CLOCK + TH/EN VOICE
       ================================================================ */
-      const TARGET_2027 = new Date(2027, 0, 1, 0, 0, 0, 0).getTime();
-      let celebrated2027 = false;
+      const COUNTDOWN_WORDS_TH = {
+        10: 'สิบ', 9: 'เก้า', 8: 'แปด', 7: 'เจ็ด', 6: 'หก',
+        5: 'ห้า', 4: 'สี่', 3: 'สาม', 2: 'สอง', 1: 'หนึ่ง'
+      };
+      const COUNTDOWN_WORDS_EN = {
+        10: 'TEN', 9: 'NINE', 8: 'EIGHT', 7: 'SEVEN', 6: 'SIX',
+        5: 'FIVE', 4: 'FOUR', 3: 'THREE', 2: 'TWO', 1: 'ONE'
+      };
+
+      let celebratedTargetYear = null;
+      let lastSpokenRealSec = -1;
+      let countdown3D = null;
+
+      function speakCountdownNumber(num, isCelebration = false) {
+        if (state.muted || state.volume <= 0.001) return;
+        if (typeof window.speechSynthesis === 'undefined') return;
+        try {
+          window.speechSynthesis.cancel();
+          const lang = state.countdownLang === 'en' ? 'en' : 'th';
+          const beYear = state.targetYearBE || 2570;
+          const adYear = getTargetADYear();
+          let phrase = '';
+          if (isCelebration) {
+            phrase = lang === 'en'
+              ? `Happy New Year ${adYear}!`
+              : `สวัสดีปีใหม่ พุทธศักราช ${beYear}!`;
+          } else {
+            phrase = lang === 'en'
+              ? (COUNTDOWN_WORDS_EN[num] || String(num))
+              : (COUNTDOWN_WORDS_TH[num] || String(num));
+          }
+          const utter = new SpeechSynthesisUtterance(phrase);
+          utter.lang = lang === 'en' ? 'en-US' : 'th-TH';
+          utter.volume = Math.max(0.2, Math.min(1, state.volume));
+          utter.rate = isCelebration ? 0.96 : 1.05;
+          utter.pitch = isCelebration ? 1.12 : 1.0;
+
+          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          if (voices && voices.length > 0) {
+            const prefix = lang === 'en' ? 'en' : 'th';
+            const match = voices.find(v => (v.lang || '').toLowerCase().startsWith(prefix));
+            if (match) utter.voice = match;
+          }
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
 
       function updateCountdownClock() {
+        const beYear = state.targetYearBE || 2570;
+        const adYear = getTargetADYear();
+        const targetMs = new Date(adYear, 0, 1, 0, 0, 0, 0).getTime();
         const now = Date.now();
-        const diff = TARGET_2027 - now;
+        const diff = targetMs - now;
+
         const box = document.getElementById('countdown-box');
         const label = document.getElementById('countdown-label');
         const digits = document.getElementById('countdown-digits');
+        const bigTitle = document.getElementById('big-clock-title');
+        const bigSub = document.getElementById('big-clock-sub');
+        const lang = state.countdownLang === 'en' ? 'en' : 'th';
 
         if (diff <= 0) {
           box.classList.add('celebrating');
-          label.textContent = 'WELCOME TO THE NEW YEAR';
-          digits.textContent = '🎉 HAPPY NEW YEAR 2027! 🎉';
-          if (!celebrated2027) {
-            celebrated2027 = true;
-            confetti.burst(180, 0.3);
+          label.textContent = lang === 'en' ? `🎉 HAPPY NEW YEAR` : `🎉 สวัสดีปีใหม่ พ.ศ. ${beYear}`;
+          digits.textContent = lang === 'en' ? `NEW YEAR ${adYear}!` : `สวัสดีปีใหม่ ${beYear}!`;
+          if (bigTitle) {
+            bigTitle.textContent = lang === 'en'
+              ? `🎉 HAPPY NEW YEAR ${adYear} (B.E. ${beYear}) 🎉`
+              : `🎉 สวัสดีปีใหม่ พ.ศ. ${beYear} (ค.ศ. ${adYear}) 🎉`;
+          }
+          if (bigSub && (!countdown3D || !countdown3D.demoActive)) {
+            bigSub.textContent = lang === 'en'
+              ? `Welcome to ${adYear}! Change the year below to reuse next year.`
+              : `เข้าสู่ปีใหม่ พ.ศ. ${beYear} (ค.ศ. ${adYear}) แล้ว! เปลี่ยนปี พ.ศ. ด้านล่างเพื่อใช้ปีหน้าได้`;
+          }
+
+          if (countdown3D && !countdown3D.demoActive) {
+            countdown3D.setDisplay('celebrate', lang === 'en' ? `HAPPY NEW YEAR` : `สวัสดีปีใหม่`, lang === 'en' ? `${adYear}` : `พ.ศ. ${beYear} (${adYear})`);
+          }
+
+          if (celebratedTargetYear !== beYear) {
+            celebratedTargetYear = beYear;
+            confetti.burst(200, 0.3);
             sound.playFanfare();
             sound.playFirework();
+            speakCountdownNumber(0, true);
+            if (countdown3D) countdown3D.triggerFireworkShow();
           }
           return;
         }
 
         box.classList.remove('celebrating');
-        const totalSec = Math.floor(diff / 1000);
-        const days = Math.floor(totalSec / 86400);
-        const hrs = Math.floor((totalSec % 86400) / 3600);
-        const mins = Math.floor((totalSec % 3600) / 60);
-        const secs = totalSec % 60;
+        const totalSec = Math.ceil(diff / 1000);
+        const displaySec = Math.floor(diff / 1000);
+        const days = Math.floor(displaySec / 86400);
+        const hrs = Math.floor((displaySec % 86400) / 3600);
+        const mins = Math.floor((displaySec % 3600) / 60);
+        const secs = displaySec % 60;
         const pad = n => String(n).padStart(2, '0');
+        const formatted = days > 0
+          ? `${days}D : ${pad(hrs)} : ${pad(mins)} : ${pad(secs)}`
+          : `${pad(hrs)} : ${pad(mins)} : ${pad(secs)}`;
 
-        if (days > 0) {
-          label.textContent = 'COUNTDOWN TO 2027';
-          digits.textContent = `${days}D : ${pad(hrs)} : ${pad(mins)} : ${pad(secs)}`;
+        label.textContent = `⏱️ พ.ศ. ${beYear} (${adYear})`;
+        digits.textContent = formatted;
+
+        if (bigTitle) {
+          bigTitle.textContent = lang === 'en'
+            ? `3D COUNTDOWN TO ${adYear} (B.E. ${beYear})`
+            : `นับถอยหลัง 3D สู่ปีใหม่ พ.ศ. ${beYear} (${adYear})`;
+        }
+
+        // Real final 10 seconds before midnight!
+        if (totalSec >= 1 && totalSec <= 10) {
+          const word = lang === 'en' ? COUNTDOWN_WORDS_EN[totalSec] : COUNTDOWN_WORDS_TH[totalSec];
+          if (countdown3D && !countdown3D.demoActive) {
+            countdown3D.setDisplay('hero', String(totalSec), word, totalSec !== lastSpokenRealSec);
+          }
+          if (bigSub && (!countdown3D || !countdown3D.demoActive)) {
+            bigSub.textContent = lang === 'en'
+              ? `🔥 FINAL COUNTDOWN: ${totalSec} — ${word}!`
+              : `🔥 โค้งสุดท้าย 10 วินาที: ${totalSec} — ${word}!`;
+          }
+          if (totalSec !== lastSpokenRealSec) {
+            lastSpokenRealSec = totalSec;
+            sound.playCountdownBeep(false);
+            speakCountdownNumber(totalSec, false);
+          }
         } else {
-          label.textContent = 'COUNTDOWN TO 2027';
-          digits.textContent = `${pad(hrs)} : ${pad(mins)} : ${pad(secs)}`;
+          lastSpokenRealSec = -1;
+          if (countdown3D && !countdown3D.demoActive) {
+            countdown3D.setDisplay(
+              'clock',
+              formatted,
+              lang === 'en' ? `NEW YEAR ${adYear} • B.E. ${beYear}` : `ปีใหม่ พ.ศ. ${beYear} • ค.ศ. ${adYear}`
+            );
+          }
+          if (bigSub && (!countdown3D || !countdown3D.demoActive)) {
+            bigSub.textContent = lang === 'en'
+              ? `Target: Jan 1, ${adYear} 00:00:00 • Auto 10→1 Voice Countdown (${lang.toUpperCase()})`
+              : `เป้าหมาย: 1 มกราคม พ.ศ. ${beYear} (${adYear}) 00:00:00 • นับเสียงอัตโนมัติ 10 วินาทีสุดท้าย`;
+          }
         }
       }
 
@@ -2545,6 +3011,437 @@
               this.bursts.splice(b, 1);
             }
           }
+        }
+      }
+
+      /* ================================================================
+         5B. FULLSCREEN 3D EXTRUDED NEW YEAR COUNTDOWN STAGE
+      ================================================================ */
+      class Countdown3DStage {
+        constructor(hostEl) {
+          this.host = hostEl;
+          this.isOpen = false;
+          this.time = 0;
+          this.punchScale = 1.0;
+          this.shockProgress = 1.0;
+          this.lastKey = '';
+          this.currentMode = 'clock';
+          this.currentMain = '';
+          this.currentSub = '';
+
+          // 10 -> 0 Demo state
+          this.demoActive = false;
+          this.demoTimer = null;
+          this.demoSec = 10;
+          this.autoFireworkTimer = 0;
+
+          this._initScene();
+        }
+
+        _initScene() {
+          const w = this.host.clientWidth || window.innerWidth;
+          const h = this.host.clientHeight || window.innerHeight;
+
+          this.scene = new THREE.Scene();
+          this.scene.fog = new THREE.FogExp2(0x040716, 0.02);
+
+          this.camera = new THREE.PerspectiveCamera(46, w / h, 0.1, 140);
+          this.camera.position.set(0, 0.2, 13.5);
+          this.camera.lookAt(0, 0, 0);
+
+          this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+          this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          this.renderer.setSize(w, h);
+          this.host.appendChild(this.renderer.domElement);
+
+          // Lights
+          this.scene.add(new THREE.AmbientLight(0xdbe8ff, 0.9));
+          const pCyan = new THREE.PointLight(0x00f0ff, 2.5, 32);
+          pCyan.position.set(-8, 4, 7);
+          this.scene.add(pCyan);
+          const pMag = new THREE.PointLight(0xff2e97, 2.4, 32);
+          pMag.position.set(8, -3, 7);
+          this.scene.add(pMag);
+          const pGold = new THREE.PointLight(0xffd166, 2.6, 28);
+          pGold.position.set(0, 6, 8);
+          this.scene.add(pGold);
+
+          // Deep 3D starfield
+          const sc = 420;
+          const sGeo = new THREE.BufferGeometry();
+          const sPos = new Float32Array(sc * 3);
+          const sCol = new Float32Array(sc * 3);
+          const pal = [new THREE.Color('#00f0ff'), new THREE.Color('#ffd166'), new THREE.Color('#ff2e97'), new THREE.Color('#ffffff')];
+          for (let i = 0; i < sc; i++) {
+            sPos[i * 3] = (Math.random() - 0.5) * 44;
+            sPos[i * 3 + 1] = (Math.random() - 0.5) * 28;
+            sPos[i * 3 + 2] = -3 - Math.random() * 26;
+            const c = pal[i % pal.length];
+            sCol[i * 3] = c.r; sCol[i * 3 + 1] = c.g; sCol[i * 3 + 2] = c.b;
+          }
+          sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+          sGeo.setAttribute('color', new THREE.BufferAttribute(sCol, 3));
+          this.stars = new THREE.Points(sGeo, new THREE.PointsMaterial({
+            size: 0.16, vertexColors: true, transparent: true, opacity: 0.85,
+            blending: THREE.AdditiveBlending, depthWrite: false
+          }));
+          this.scene.add(this.stars);
+
+          // Orbiting 3D Neon-Gold Portal Rings cleanly framing behind the 3D number
+          this.ringGroup = new THREE.Group();
+          this.ringGroup.position.z = -4.4;
+          this.ringGroup.scale.setScalar(1.22);
+          this.scene.add(this.ringGroup);
+
+          this.ringOuter = new THREE.Mesh(
+            new THREE.TorusGeometry(4.65, 0.09, 16, 96),
+            new THREE.MeshBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0.78 })
+          );
+          this.ringMid = new THREE.Mesh(
+            new THREE.TorusGeometry(4.1, 0.06, 16, 96),
+            new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.72 })
+          );
+          this.ringInner = new THREE.Mesh(
+            new THREE.TorusGeometry(3.55, 0.055, 16, 96),
+            new THREE.MeshBasicMaterial({ color: 0xff2e97, transparent: true, opacity: 0.65 })
+          );
+          this.ringGroup.add(this.ringOuter, this.ringMid, this.ringInner);
+
+          // Shockwave ring that blasts outward on every 10->1 beat
+          this.shockMat = new THREE.MeshBasicMaterial({ color: 0xffd166, transparent: true, opacity: 0 });
+          this.shockRing = new THREE.Mesh(new THREE.TorusGeometry(2.4, 0.11, 14, 72), this.shockMat);
+          this.shockRing.position.z = -0.3;
+          this.scene.add(this.shockRing);
+
+          // True 3D Extruded Depth Stack (10 stacked layers with metallic gold back-depth + bright neon front!)
+          this.frontCanvas = document.createElement('canvas');
+          this.frontCanvas.width = 1024;
+          this.frontCanvas.height = 512;
+          this.frontTex = new THREE.CanvasTexture(this.frontCanvas);
+
+          this.extrudeCanvas = document.createElement('canvas');
+          this.extrudeCanvas.width = 1024;
+          this.extrudeCanvas.height = 512;
+          this.extrudeTex = new THREE.CanvasTexture(this.extrudeCanvas);
+
+          this.numberRig = new THREE.Group();
+          this.scene.add(this.numberRig);
+
+          const planeGeo = new THREE.PlaneGeometry(11.4, 5.7);
+          const layers = 9;
+          for (let i = layers; i >= 1; i--) {
+            const shade = 0.42 + (1 - i / layers) * 0.48;
+            const mat = new THREE.MeshBasicMaterial({
+              map: this.extrudeTex,
+              transparent: true,
+              color: new THREE.Color(shade, shade * 0.72, shade * 0.25),
+              depthWrite: false
+            });
+            const m = new THREE.Mesh(planeGeo, mat);
+            m.position.z = -i * 0.085;
+            this.numberRig.add(m);
+          }
+          const frontMat = new THREE.MeshBasicMaterial({
+            map: this.frontTex,
+            transparent: true,
+            depthWrite: false
+          });
+          this.frontPlane = new THREE.Mesh(planeGeo, frontMat);
+          this.frontPlane.position.z = 0.02;
+          this.numberRig.add(this.frontPlane);
+
+          this.fireworks = new Fireworks3D(this.scene);
+        }
+
+        _drawLayerText(canvas, mode, mainText, subText, isExtrude) {
+          const ctx = canvas.getContext('2d');
+          const W = canvas.width;
+          const H = canvas.height;
+          ctx.clearRect(0, 0, W, H);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+
+          if (mode === 'hero') {
+            // GIANT 3D Number (10, 9, 8... 1) + Spoken TH/EN Word underneath
+            ctx.font = getCanvasDisplayFont(285, 900);
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = isExtrude ? 26 : 16;
+            if (isExtrude) {
+              ctx.strokeStyle = '#c97a00';
+              ctx.fillStyle = '#e69900';
+              ctx.strokeText(mainText, W / 2, H * 0.43);
+              ctx.fillText(mainText, W / 2, H * 0.43);
+            } else {
+              const g = ctx.createLinearGradient(0, H * 0.12, 0, H * 0.68);
+              g.addColorStop(0, '#ffffff');
+              g.addColorStop(0.45, '#ffe58f');
+              g.addColorStop(1, '#ff9f1c');
+              ctx.strokeStyle = '#090e24';
+              ctx.strokeText(mainText, W / 2, H * 0.43);
+              ctx.fillStyle = g;
+              ctx.fillText(mainText, W / 2, H * 0.43);
+            }
+
+            // Spoken Thai/English word underneath
+            ctx.font = getCanvasThaiFont(84, 800);
+            ctx.lineWidth = isExtrude ? 14 : 10;
+            if (isExtrude) {
+              ctx.strokeStyle = '#801050';
+              ctx.fillStyle = '#b81a72';
+              ctx.strokeText(subText, W / 2, H * 0.82);
+              ctx.fillText(subText, W / 2, H * 0.82);
+            } else {
+              ctx.strokeStyle = '#070b1a';
+              ctx.strokeText(subText, W / 2, H * 0.82);
+              ctx.fillStyle = '#00f0ff';
+              ctx.fillText(subText, W / 2, H * 0.82);
+            }
+          } else if (mode === 'celebrate') {
+            // MIDNIGHT CELEBRATION 3D BANNER
+            ctx.font = getCanvasThaiFont(118, 900);
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = isExtrude ? 20 : 12;
+            if (isExtrude) {
+              ctx.strokeStyle = '#b86c00';
+              ctx.fillStyle = '#d98a00';
+              ctx.strokeText(mainText, W / 2, H * 0.36);
+              ctx.fillText(mainText, W / 2, H * 0.36);
+            } else {
+              const g = ctx.createLinearGradient(0, H * 0.16, 0, H * 0.56);
+              g.addColorStop(0, '#ffffff');
+              g.addColorStop(0.5, '#ffd166');
+              g.addColorStop(1, '#ff2e97');
+              ctx.strokeStyle = '#090e24';
+              ctx.strokeText(mainText, W / 2, H * 0.36);
+              ctx.fillStyle = g;
+              ctx.fillText(mainText, W / 2, H * 0.36);
+            }
+
+            ctx.font = getCanvasDisplayFont(110, 900);
+            ctx.lineWidth = isExtrude ? 18 : 11;
+            if (isExtrude) {
+              ctx.strokeStyle = '#007a8a';
+              ctx.fillStyle = '#009fb3';
+              ctx.strokeText(subText, W / 2, H * 0.72);
+              ctx.fillText(subText, W / 2, H * 0.72);
+            } else {
+              ctx.strokeStyle = '#070b1a';
+              ctx.strokeText(subText, W / 2, H * 0.72);
+              ctx.fillStyle = '#00f0ff';
+              ctx.fillText(subText, W / 2, H * 0.72);
+            }
+          } else {
+            // Standard 3D Digital Clock (HH : MM : SS)
+            let fSize = mainText.length > 13 ? 98 : 126;
+            ctx.font = getCanvasDisplayFont(fSize, 900);
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = isExtrude ? 18 : 11;
+            if (isExtrude) {
+              ctx.strokeStyle = '#00748a';
+              ctx.fillStyle = '#0097b2';
+              ctx.strokeText(mainText, W / 2, H * 0.44);
+              ctx.fillText(mainText, W / 2, H * 0.44);
+            } else {
+              const g = ctx.createLinearGradient(0, H * 0.22, 0, H * 0.64);
+              g.addColorStop(0, '#ffffff');
+              g.addColorStop(0.6, '#bffaff');
+              g.addColorStop(1, '#00e5ff');
+              ctx.strokeStyle = '#070c22';
+              ctx.strokeText(mainText, W / 2, H * 0.44);
+              ctx.fillStyle = g;
+              ctx.fillText(mainText, W / 2, H * 0.44);
+            }
+
+            ctx.font = getCanvasThaiFont(50, 700);
+            ctx.lineWidth = isExtrude ? 10 : 7;
+            if (isExtrude) {
+              ctx.strokeStyle = '#8c5a00';
+              ctx.fillStyle = '#b37400';
+              ctx.strokeText(subText, W / 2, H * 0.77);
+              ctx.fillText(subText, W / 2, H * 0.77);
+            } else {
+              ctx.strokeStyle = '#070b1a';
+              ctx.strokeText(subText, W / 2, H * 0.77);
+              ctx.fillStyle = '#ffd166';
+              ctx.fillText(subText, W / 2, H * 0.77);
+            }
+          }
+        }
+
+        setDisplay(mode, mainText, subText, punch = false) {
+          const key = `${mode}|${mainText}|${subText}`;
+          if (key === this.lastKey && !punch) return;
+          this.lastKey = key;
+          this.currentMode = mode;
+          this.currentMain = mainText;
+          this.currentSub = subText;
+
+          this._drawLayerText(this.frontCanvas, mode, mainText, subText, false);
+          this._drawLayerText(this.extrudeCanvas, mode, mainText, subText, true);
+          this.frontTex.needsUpdate = true;
+          this.extrudeTex.needsUpdate = true;
+
+          if (punch) {
+            this.punchScale = 1.52;
+            this.shockProgress = 0.0;
+          }
+        }
+
+        redraw() {
+          this.lastKey = '';
+          this.setDisplay(this.currentMode, this.currentMain, this.currentSub, false);
+        }
+
+        triggerFireworkShow() {
+          this.fireworks.spawn(new THREE.Vector3(-4.2, 2.8, -2.5), 110, 1.25);
+          this.fireworks.spawn(new THREE.Vector3(4.2, 3.0, -2.5), 110, 1.25);
+          setTimeout(() => {
+            this.fireworks.spawn(new THREE.Vector3(0, 4.0, -3.0), 130, 1.35);
+            sound.playFirework();
+          }, 320);
+        }
+
+        startDemo() {
+          this.stopDemo();
+          this.demoActive = true;
+          this.demoSec = 10;
+          const btn = document.getElementById('btn-cd3d-demo');
+          if (btn) btn.textContent = '⏹️ หยุดทดสอบ';
+
+          const step = () => {
+            if (!this.demoActive) return;
+            const lang = state.countdownLang === 'en' ? 'en' : 'th';
+            const beYear = state.targetYearBE || 2570;
+            const adYear = getTargetADYear();
+            const subEl = document.getElementById('big-clock-sub');
+
+            if (this.demoSec >= 1) {
+              const word = lang === 'en' ? COUNTDOWN_WORDS_EN[this.demoSec] : COUNTDOWN_WORDS_TH[this.demoSec];
+              this.setDisplay('hero', String(this.demoSec), word, true);
+              if (subEl) {
+                subEl.textContent = lang === 'en'
+                  ? `🎬 DEMO 10→0 COUNTDOWN: ${this.demoSec} — ${word}!`
+                  : `🎬 โหมดทดสอบนับถอยหลัง 10→0: ${this.demoSec} — ${word}!`;
+              }
+              sound.playCountdownBeep(false);
+              speakCountdownNumber(this.demoSec, false);
+              this.demoSec -= 1;
+              this.demoTimer = setTimeout(step, 1000);
+            } else {
+              // 0 = HAPPY NEW YEAR CELEBRATION!
+              this.setDisplay(
+                'celebrate',
+                lang === 'en' ? 'HAPPY NEW YEAR!' : 'สวัสดีปีใหม่!',
+                lang === 'en' ? `${adYear}` : `พ.ศ. ${beYear} (${adYear})`,
+                true
+              );
+              if (subEl) {
+                subEl.textContent = lang === 'en'
+                  ? `🎉 HAPPY NEW YEAR ${adYear}!`
+                  : `🎉 สวัสดีปีใหม่ พ.ศ. ${beYear} (ค.ศ. ${adYear})!`;
+              }
+              sound.playCountdownBeep(true);
+              sound.playFanfare();
+              sound.playFirework();
+              confetti.burst(200, 0.35);
+              speakCountdownNumber(0, true);
+              this.triggerFireworkShow();
+              this.demoTimer = setTimeout(() => this.stopDemo(), 5500);
+            }
+          };
+          step();
+        }
+
+        stopDemo() {
+          this.demoActive = false;
+          if (this.demoTimer) {
+            clearTimeout(this.demoTimer);
+            this.demoTimer = null;
+          }
+          const btn = document.getElementById('btn-cd3d-demo');
+          if (btn) btn.textContent = '🎬 ทดสอบนับ 10 → 0';
+          updateCountdownClock();
+        }
+
+        open() {
+          this.isOpen = true;
+          document.getElementById('countdown-modal').classList.add('open');
+          setTimeout(() => {
+            this.resize();
+            updateCountdownClock();
+          }, 20);
+        }
+
+        close() {
+          this.isOpen = false;
+          this.stopDemo();
+          if (typeof window.speechSynthesis !== 'undefined') {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+          }
+          document.getElementById('countdown-modal').classList.remove('open');
+        }
+
+        resize() {
+          const w = this.host.clientWidth || window.innerWidth;
+          const h = this.host.clientHeight || window.innerHeight;
+          if (w <= 0 || h <= 0) return;
+          this.camera.aspect = w / h;
+          const portraitFactor = w < h ? Math.min(1.85, (h / w) * 0.92) : 1.0;
+          this.camera.position.set(0, 0.15, 13.0 * portraitFactor);
+          this.camera.lookAt(0, 0, 0);
+          this.camera.updateProjectionMatrix();
+          this.renderer.setSize(w, h);
+        }
+
+        update(dt) {
+          if (!this.isOpen) return;
+          this.time += dt;
+
+          // Starfield drift
+          this.stars.rotation.z = this.time * 0.02;
+          this.stars.rotation.y = Math.sin(this.time * 0.15) * 0.12;
+
+          // Orbiting 3D energy rings
+          const ringSpd = this.currentMode === 'hero' ? 1.8 : 0.75;
+          this.ringOuter.rotation.x = Math.sin(this.time * 0.6 * ringSpd) * 0.45;
+          this.ringOuter.rotation.y = this.time * 0.4 * ringSpd;
+          this.ringMid.rotation.x = Math.cos(this.time * 0.7 * ringSpd) * 0.65;
+          this.ringMid.rotation.z = -this.time * 0.5 * ringSpd;
+          this.ringInner.rotation.y = -this.time * 0.8 * ringSpd;
+          this.ringInner.rotation.x = 0.55;
+
+          // 3D floating tilt & punch spring on the extruded number stack
+          this.punchScale += (1.0 - this.punchScale) * Math.min(1, dt * 8.5);
+          this.numberRig.scale.setScalar(this.punchScale);
+          this.numberRig.rotation.y = Math.sin(this.time * 1.15) * 0.22;
+          this.numberRig.rotation.x = Math.cos(this.time * 0.85) * 0.08;
+          this.numberRig.position.y = Math.sin(this.time * 1.8) * 0.16;
+
+          // Expanding shockwave ring on 10->1 beats
+          if (this.shockProgress < 1.0) {
+            this.shockProgress = Math.min(1.0, this.shockProgress + dt * 1.45);
+            const s = 0.9 + this.shockProgress * 2.6;
+            this.shockRing.scale.setScalar(s);
+            this.shockMat.opacity = (1.0 - this.shockProgress) * 0.85;
+          } else {
+            this.shockMat.opacity = 0;
+          }
+
+          // Continuous celebration fireworks in celebrate mode
+          if (this.currentMode === 'celebrate') {
+            this.autoFireworkTimer += dt;
+            if (this.autoFireworkTimer > 1.1) {
+              this.autoFireworkTimer = 0;
+              this.fireworks.spawn(
+                new THREE.Vector3((Math.random() - 0.5) * 11, (Math.random() - 0.2) * 5.5, -2.5 - Math.random() * 2),
+                95,
+                1.25
+              );
+            }
+          }
+
+          this.fireworks.update(dt);
+          this.renderer.render(this.scene, this.camera);
         }
       }
 
@@ -2712,50 +3609,31 @@
           innerNeonRing.position.z = 0.05;
           this.wheelSpinner.add(innerNeonRing);
 
-          // Slice Face Disc (CanvasTexture updated dynamically)
+          // Slice Face Disc (CanvasTexture updated dynamically — 1536px is sharp & iOS Safari safe)
           this.faceCanvas = document.createElement('canvas');
-          this.faceCanvas.width = 2048;
-          this.faceCanvas.height = 2048;
+          this.faceCanvas.width = 1536;
+          this.faceCanvas.height = 1536;
           this.faceTexture = new THREE.CanvasTexture(this.faceCanvas);
-          this.faceTexture.anisotropy = 8;
+          this.faceTexture.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy() || 4);
 
           const faceDisc = new THREE.Mesh(
             new THREE.CircleGeometry(this.wheelRadius - 0.04, 96),
             new THREE.MeshStandardMaterial({
               map: this.faceTexture,
-              roughness: 0.36,
-              metalness: 0.12
+              roughness: 0.34,
+              metalness: 0.1
             })
           );
           faceDisc.position.z = 0.03;
           this.wheelSpinner.add(faceDisc);
 
-          // Center Hub Cap (2027 Gold Medallion)
-          const hubCanvas = document.createElement('canvas');
-          hubCanvas.width = 512;
-          hubCanvas.height = 512;
-          const hctx = hubCanvas.getContext('2d');
-          const grad = hctx.createRadialGradient(256, 256, 20, 256, 256, 245);
-          grad.addColorStop(0, '#1e2b58');
-          grad.addColorStop(0.72, '#0b1028');
-          grad.addColorStop(1, '#ffd166');
-          hctx.fillStyle = grad;
-          hctx.beginPath();
-          hctx.arc(256, 256, 248, 0, this.TWO_PI);
-          hctx.fill();
-          hctx.strokeStyle = '#ffd166';
-          hctx.lineWidth = 18;
-          hctx.stroke();
-          hctx.fillStyle = '#ffd166';
-          hctx.font = '900 112px Orbitron, sans-serif';
-          hctx.textAlign = 'center';
-          hctx.textBaseline = 'middle';
-          hctx.fillText('2027', 256, 248);
-          hctx.fillStyle = '#00f0ff';
-          hctx.font = '700 42px Prompt, sans-serif';
-          hctx.fillText('PARTY', 256, 336);
+          // Center Hub Cap (Dynamic Year Gold Medallion)
+          this.hubCanvas = document.createElement('canvas');
+          this.hubCanvas.width = 512;
+          this.hubCanvas.height = 512;
+          this.hubTexture = new THREE.CanvasTexture(this.hubCanvas);
+          this._drawHubTexture();
 
-          const hubTex = new THREE.CanvasTexture(hubCanvas);
           const hubCap = new THREE.Mesh(
             new THREE.CylinderGeometry(0.84, 0.90, 0.24, 48),
             goldMat
@@ -2766,7 +3644,7 @@
 
           const hubFace = new THREE.Mesh(
             new THREE.CircleGeometry(0.82, 48),
-            new THREE.MeshBasicMaterial({ map: hubTex })
+            new THREE.MeshBasicMaterial({ map: this.hubTexture })
           );
           hubFace.position.z = 0.27;
           this.wheelRig.add(hubFace);
@@ -2883,6 +3761,63 @@
           this._updateLiveReadout();
         }
 
+        _drawHubTexture() {
+          if (!this.hubCanvas) return;
+          const hctx = this.hubCanvas.getContext('2d');
+          const beYear = String(state.targetYearBE || 2570);
+          const adYear = String(getTargetADYear());
+          hctx.clearRect(0, 0, 512, 512);
+
+          const grad = hctx.createRadialGradient(256, 256, 20, 256, 256, 245);
+          grad.addColorStop(0, '#1e2b58');
+          grad.addColorStop(0.72, '#0b1028');
+          grad.addColorStop(1, '#ffd166');
+          hctx.fillStyle = grad;
+          hctx.beginPath();
+          hctx.arc(256, 256, 248, 0, this.TWO_PI);
+          hctx.fill();
+          hctx.strokeStyle = '#ffd166';
+          hctx.lineWidth = 18;
+          hctx.stroke();
+
+          hctx.textAlign = 'center';
+          hctx.textBaseline = 'middle';
+          hctx.fillStyle = '#ffd166';
+          hctx.font = getCanvasDisplayFont(106, 900);
+          hctx.fillText(beYear, 256, 224);
+
+          hctx.fillStyle = '#00f0ff';
+          hctx.font = getCanvasThaiFont(40, 700);
+          hctx.fillText(`ปีใหม่ ${adYear}`, 256, 326);
+
+          if (this.hubTexture) this.hubTexture.needsUpdate = true;
+        }
+
+        redrawAllTextures() {
+          this._drawHubTexture();
+          this._drawWheelTexture();
+        }
+
+        _wrapRuleLines(text, allowTwoLines) {
+          const clean = String(text || '').trim();
+          if (!allowTwoLines || clean.length <= 13) return [clean];
+          // Prefer splitting cleanly around a space or opening parenthesis
+          const parenIdx = clean.indexOf('(');
+          if (parenIdx > 4 && parenIdx < clean.length - 3) {
+            return [clean.slice(0, parenIdx).trim(), clean.slice(parenIdx).trim()];
+          }
+          const mid = Math.floor(clean.length / 2);
+          let splitAt = -1;
+          for (let offset = 0; offset <= 5; offset++) {
+            if (clean[mid + offset] === ' ') { splitAt = mid + offset; break; }
+            if (clean[mid - offset] === ' ') { splitAt = mid - offset; break; }
+          }
+          if (splitAt > 3 && splitAt < clean.length - 2) {
+            return [clean.slice(0, splitAt).trim(), clean.slice(splitAt + 1).trim()];
+          }
+          return [clean];
+        }
+
         _drawWheelTexture() {
           const ctx = this.faceCanvas.getContext('2d');
           const size = this.faceCanvas.width;
@@ -2895,19 +3830,20 @@
 
           ctx.clearRect(0, 0, size, size);
 
-          // Rich dark-neon luxury slice palette (distinct for Names vs Rules!)
           const sliceColors = this.currentPoolType === 'rules'
-            ? ['#3b0d38', '#112548', '#442608', '#0c353a', '#421029', '#192252']
-            : ['#0d244a', '#35103d', '#0b383d', '#3e2709', '#181e4f', '#3d102a'];
+            ? ['#4a1248', '#143060', '#54300a', '#0f454b', '#521536', '#1f2b66']
+            : ['#102d5c', '#42144d', '#0e474d', '#4d300b', '#1e2763', '#4b1434'];
           const accentBorders = ['#00f0ff', '#ff2e97', '#ffd166', '#2ee59d'];
 
-          // Dynamic font sizing based on slice count
-          let fontSize = 64;
-          if (n > 8) fontSize = 52;
-          if (n > 14) fontSize = 42;
-          if (n > 24) fontSize = 34;
-          if (n > 36) fontSize = 26;
-          if (n > 48) fontSize = 22;
+          // Base font sizes scaled for 1536px canvas
+          let baseFont = 52;
+          if (n > 8) baseFont = 44;
+          if (n > 12) baseFont = 36;
+          if (n > 18) baseFont = 30;
+          if (n > 28) baseFont = 24;
+          if (n > 40) baseFont = 19;
+
+          const allowTwoLines = n <= 16;
 
           for (let i = 0; i < n; i++) {
             const startAng = -Math.PI / 2 + i * sliceAngle;
@@ -2915,9 +3851,9 @@
             const midAng = startAng + sliceAngle / 2;
 
             // Slice background gradient
-            const grad = ctx.createRadialGradient(cx, cy, radius * 0.16, cx, cy, radius);
+            const grad = ctx.createRadialGradient(cx, cy, radius * 0.18, cx, cy, radius);
             const baseHex = sliceColors[i % sliceColors.length];
-            grad.addColorStop(0, '#090d20');
+            grad.addColorStop(0, '#0a0f26');
             grad.addColorStop(0.28, baseHex);
             grad.addColorStop(1, baseHex);
 
@@ -2930,44 +3866,60 @@
 
             // Subtle bright outer band per slice
             ctx.beginPath();
-            ctx.arc(cx, cy, radius - 14, startAng, endAng);
+            ctx.arc(cx, cy, radius - 10, startAng, endAng);
             ctx.strokeStyle = accentBorders[i % accentBorders.length];
-            ctx.lineWidth = 22;
+            ctx.lineWidth = 16;
             ctx.stroke();
 
             // Crisp metallic divider line
             ctx.beginPath();
             ctx.moveTo(cx, cy);
             ctx.lineTo(cx + Math.cos(startAng) * radius, cy + Math.sin(startAng) * radius);
-            ctx.strokeStyle = 'rgba(255, 209, 102, 0.52)';
-            ctx.lineWidth = n > 32 ? 3 : 5;
+            ctx.strokeStyle = 'rgba(255, 209, 102, 0.58)';
+            ctx.lineWidth = n > 32 ? 2.5 : 4;
             ctx.stroke();
 
-            // Text rendering along slice radius
+            // Text rendering cleanly centered inside each slice (100% iOS Safari safe!)
             ctx.save();
             ctx.translate(cx, cy);
             ctx.rotate(midAng);
-            ctx.textAlign = 'right';
+            ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
 
-            let label = String(items[i]);
-            const maxChars = n > 36 ? 15 : (n > 20 ? 18 : 22);
-            if (label.length > maxChars) label = label.slice(0, maxChars - 1) + '…';
+            let rawLabel = String(items[i]);
+            const maxTotalChars = allowTwoLines ? 32 : (n > 36 ? 14 : 19);
+            if (rawLabel.length > maxTotalChars) rawLabel = rawLabel.slice(0, maxTotalChars - 1) + '…';
 
-            // Auto-shrink further if string is still wide
-            let localFont = fontSize;
-            ctx.font = `700 ${localFont}px Prompt, sans-serif`;
-            const maxTextWidth = radius * 0.68;
-            const measured = ctx.measureText(label).width;
-            if (measured > maxTextWidth) {
-              localFont = Math.max(18, Math.floor(localFont * (maxTextWidth / measured)));
-              ctx.font = `700 ${localFont}px Prompt, sans-serif`;
+            const lines = this._wrapRuleLines(rawLabel, allowTwoLines);
+            const maxTextWidth = radius * 0.61; // fits neatly between center medallion and outer rim
+            let localFont = lines.length > 1 ? Math.round(baseFont * 0.86) : baseFont;
+
+            ctx.font = getCanvasThaiFont(localFont, 800);
+            let widest = 0;
+            for (const ln of lines) {
+              const w = ctx.measureText(ln).width;
+              if (w > widest) widest = w;
+            }
+            if (widest > maxTextWidth && widest > 0) {
+              localFont = Math.max(16, Math.floor(localFont * (maxTextWidth / widest)));
+              ctx.font = getCanvasThaiFont(localFont, 800);
             }
 
-            ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
-            ctx.shadowBlur = 10;
+            const centerX = radius * 0.59;
+            const lineHeight = localFont * 1.18;
+            const startY = lines.length > 1 ? -lineHeight * 0.5 : 0;
+
+            ctx.lineJoin = 'round';
+            ctx.miterLimit = 2;
+            ctx.lineWidth = Math.max(4, Math.round(localFont * 0.2));
+            ctx.strokeStyle = 'rgba(5, 8, 22, 0.94)';
             ctx.fillStyle = '#ffffff';
-            ctx.fillText(label, radius - 52, 0);
+
+            lines.forEach((ln, li) => {
+              const ly = startY + li * lineHeight;
+              ctx.strokeText(ln, centerX, ly);
+              ctx.fillText(ln, centerX, ly);
+            });
             ctx.restore();
           }
 
@@ -3588,39 +4540,19 @@
             arch.add(beacon);
           });
 
-          // Glowing 2027 Top Banner
-          const bc = document.createElement('canvas');
-          bc.width = 1024;
-          bc.height = 256;
-          const bctx = bc.getContext('2d');
-          const bg = bctx.createLinearGradient(0, 0, 1024, 0);
-          bg.addColorStop(0, '#071433');
-          bg.addColorStop(0.5, '#2b0d38');
-          bg.addColorStop(1, '#071433');
-          bctx.fillStyle = bg;
-          bctx.fillRect(0, 0, 1024, 256);
-          bctx.strokeStyle = '#ffd166';
-          bctx.lineWidth = 14;
-          bctx.strokeRect(8, 8, 1008, 240);
+          // Dynamic Year Top Banner (Finish Arch)
+          this.finishBannerCanvas = document.createElement('canvas');
+          this.finishBannerCanvas.width = 1024;
+          this.finishBannerCanvas.height = 256;
+          this.finishBannerTex = new THREE.CanvasTexture(this.finishBannerCanvas);
+          this._drawFinishBanner();
 
-          bctx.fillStyle = '#00f0ff';
-          bctx.font = '800 44px Orbitron, sans-serif';
-          bctx.textAlign = 'center';
-          bctx.fillText('FINISH LINE', 512, 74);
-
-          bctx.fillStyle = '#ffd166';
-          bctx.shadowColor = '#ffd166';
-          bctx.shadowBlur = 24;
-          bctx.font = '900 124px Orbitron, sans-serif';
-          bctx.fillText('★ 2027 ★', 512, 200);
-
-          const bannerTex = new THREE.CanvasTexture(bc);
           const banner = new THREE.Mesh(
             new THREE.BoxGeometry(halfSpan * 2 + 1.4, 4.4, 1.2),
             [
               goldMat, goldMat, goldMat, goldMat,
-              new THREE.MeshBasicMaterial({ map: bannerTex }),
-              new THREE.MeshBasicMaterial({ map: bannerTex })
+              new THREE.MeshBasicMaterial({ map: this.finishBannerTex }),
+              new THREE.MeshBasicMaterial({ map: this.finishBannerTex })
             ]
           );
           banner.position.set(0, 12.2, 0);
@@ -3632,6 +4564,57 @@
           arch.add(finishGlow);
 
           this.scene.add(arch);
+        }
+
+        _drawFinishBanner() {
+          if (!this.finishBannerCanvas) return;
+          const bctx = this.finishBannerCanvas.getContext('2d');
+          const beYear = state.targetYearBE || 2570;
+          const adYear = getTargetADYear();
+          const bg = bctx.createLinearGradient(0, 0, 1024, 0);
+          bg.addColorStop(0, '#071433');
+          bg.addColorStop(0.5, '#2b0d38');
+          bg.addColorStop(1, '#071433');
+          bctx.fillStyle = bg;
+          bctx.fillRect(0, 0, 1024, 256);
+          bctx.strokeStyle = '#ffd166';
+          bctx.lineWidth = 14;
+          bctx.strokeRect(8, 8, 1008, 240);
+
+          bctx.fillStyle = '#00f0ff';
+          bctx.font = getCanvasDisplayFont(42, 800);
+          bctx.textAlign = 'center';
+          bctx.fillText(`FINISH LINE • ${adYear}`, 512, 74);
+
+          bctx.fillStyle = '#ffd166';
+          bctx.font = getCanvasDisplayFont(116, 900);
+          bctx.fillText(`★ ${beYear} ★`, 512, 198);
+          if (this.finishBannerTex) this.finishBannerTex.needsUpdate = true;
+        }
+
+        _drawPodiumBanner() {
+          if (!this.podiumBannerCanvas) return;
+          const bctx = this.podiumBannerCanvas.getContext('2d');
+          const beYear = state.targetYearBE || 2570;
+          const adYear = getTargetADYear();
+          bctx.fillStyle = '#080e26';
+          bctx.fillRect(0, 0, 1024, 256);
+          bctx.strokeStyle = '#00f0ff';
+          bctx.lineWidth = 12;
+          bctx.strokeRect(10, 10, 1004, 236);
+          bctx.fillStyle = '#ffd166';
+          bctx.font = getCanvasDisplayFont(80, 900);
+          bctx.textAlign = 'center';
+          bctx.fillText(`🏆 ${beYear} PODIUM 🏆`, 512, 122);
+          bctx.fillStyle = '#ff69b4';
+          bctx.font = getCanvasThaiFont(42, 700);
+          bctx.fillText(`สวัสดีปีใหม่ พ.ศ. ${beYear} (${adYear})`, 512, 198);
+          if (this.podiumBannerTex) this.podiumBannerTex.needsUpdate = true;
+        }
+
+        updateYearSignage() {
+          this._drawFinishBanner();
+          this._drawPodiumBanner();
         }
 
         _buildPodiumZone() {
@@ -3676,7 +4659,7 @@
             ctx.lineWidth = 14;
             ctx.strokeRect(8, 8, 240, 240);
             ctx.fillStyle = '#' + s.topColor.toString(16).padStart(6, '0');
-            ctx.font = '900 130px Orbitron, sans-serif';
+            ctx.font = getCanvasDisplayFont(130, 900);
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText('#' + s.rank, 128, 134);
@@ -3692,27 +4675,16 @@
             this.podiumTops.push(new THREE.Vector3(this.podiumOrigin.x + s.x, s.h, this.podiumOrigin.z));
           });
 
-          // Backdrop Sign "2027 CHAMPIONS"
-          const bc = document.createElement('canvas');
-          bc.width = 1024;
-          bc.height = 256;
-          const bctx = bc.getContext('2d');
-          bctx.fillStyle = '#080e26';
-          bctx.fillRect(0, 0, 1024, 256);
-          bctx.strokeStyle = '#00f0ff';
-          bctx.lineWidth = 12;
-          bctx.strokeRect(10, 10, 1004, 236);
-          bctx.fillStyle = '#ffd166';
-          bctx.font = '900 84px Orbitron, sans-serif';
-          bctx.textAlign = 'center';
-          bctx.fillText('🏆 2027 PODIUM 🏆', 512, 126);
-          bctx.fillStyle = '#ff69b4';
-          bctx.font = '700 44px Prompt, sans-serif';
-          bctx.fillText('HAPPY NEW YEAR PARTY RACE', 512, 200);
+          // Backdrop Sign (Dynamic Year)
+          this.podiumBannerCanvas = document.createElement('canvas');
+          this.podiumBannerCanvas.width = 1024;
+          this.podiumBannerCanvas.height = 256;
+          this.podiumBannerTex = new THREE.CanvasTexture(this.podiumBannerCanvas);
+          this._drawPodiumBanner();
 
           const backBoard = new THREE.Mesh(
             new THREE.PlaneGeometry(18, 4.5),
-            new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(bc), side: THREE.DoubleSide })
+            new THREE.MeshBasicMaterial({ map: this.podiumBannerTex, side: THREE.DoubleSide })
           );
           backBoard.position.set(0, 7.6, 5.2);
           backBoard.rotation.y = Math.PI; // face camera looking from -Z toward +Z
@@ -3764,7 +4736,7 @@
           const ctx = c.getContext('2d');
 
           // Rounded glass pill
-          ctx.fillStyle = 'rgba(6, 10, 26, 0.82)';
+          ctx.fillStyle = 'rgba(6, 10, 26, 0.86)';
           const r = 24;
           ctx.beginPath();
           ctx.moveTo(r + 6, 8);
@@ -3786,7 +4758,7 @@
           let label = String(text);
           if (label.length > 13) label = label.slice(0, 12) + '…';
           ctx.fillStyle = '#ffffff';
-          ctx.font = '700 32px Prompt, sans-serif';
+          ctx.font = getCanvasThaiFont(32, 700);
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(label, 160, 39);
@@ -4991,12 +5963,69 @@
       /* ================================================================
          9. INITIALIZATION & DOM EVENT BINDINGS
       ================================================================ */
+      function applyTargetYearUI() {
+        const be = state.targetYearBE || 2570;
+        const ad = getTargetADYear();
+        document.title = `เกมปาร์ตี้ปีใหม่ พ.ศ. ${be} (${ad}) — 3D Lucky Wheel & Curved Rabbit Race`;
+        const badge = document.getElementById('brand-year-badge');
+        if (badge) badge.textContent = `✨ ปีใหม่ ${be}`;
+        const panelTitle = document.getElementById('panel-year-title');
+        if (panelTitle) panelTitle.textContent = `🎛️ จัดการปาร์ตี้ พ.ศ. ${be}`;
+        const yearInp = document.getElementById('input-year-be');
+        if (yearInp && document.activeElement !== yearInp) yearInp.value = be;
+        const adHint = document.getElementById('year-ad-hint');
+        if (adHint) adHint.textContent = `ค.ศ. ${ad} • เปลี่ยนใช้ปีหน้าได้ตลอด`;
+        const modalDisp = document.getElementById('modal-year-display');
+        if (modalDisp) modalDisp.textContent = `พ.ศ. ${be} (ค.ศ. ${ad})`;
+        const raceBtn = document.getElementById('btn-race-start');
+        if (raceBtn && raceGame && raceGame.phase === 'idle') {
+          raceBtn.textContent = `🏁 เริ่มแข่งกระต่าย ${be}!`;
+        }
+        const raceHead = document.getElementById('race-results-heading');
+        if (raceHead) raceHead.textContent = `🏆 ผลการแข่งขันกระต่ายปีใหม่ พ.ศ. ${be}`;
+
+        updateCountdownClock();
+        if (wheelGame) wheelGame._drawHubTexture();
+        if (raceGame) raceGame.updateYearSignage();
+      }
+
+      function setTargetYearBE(newYear) {
+        const parsed = Math.max(2568, Math.min(2650, parseInt(newYear, 10) || 2570));
+        state.targetYearBE = parsed;
+        celebratedTargetYear = null;
+        saveState();
+        applyTargetYearUI();
+        showToast(`🗓️ เปลี่ยนปีเป้าหมายเป็น พ.ศ. ${parsed} (ค.ศ. ${parsed - 543})`);
+      }
+
+      function syncNavHeight() {
+        const nav = document.getElementById('top-nav');
+        if (nav) {
+          const h = Math.ceil(nav.getBoundingClientRect().height);
+          if (h > 40) {
+            document.documentElement.style.setProperty('--nav-h', h + 'px');
+          }
+        }
+      }
+
       function initApp() {
         loadState();
         document.getElementById('chk-auto-remove').checked = state.autoRemoveWinner;
         syncAudioUI();
+        syncNavHeight();
 
-        // Start 2027 Countdown Clock
+        if (typeof ResizeObserver !== 'undefined') {
+          const navEl = document.getElementById('top-nav');
+          if (navEl) {
+            new ResizeObserver(() => {
+              syncNavHeight();
+              if (wheelGame) wheelGame.resize();
+              if (raceGame) raceGame.resize();
+            }).observe(navEl);
+          }
+        }
+
+        // Start Dynamic New Year Countdown Clock
         updateCountdownClock();
         setInterval(updateCountdownClock, 250);
 
@@ -5006,11 +6035,88 @@
           return;
         }
 
-        // Instantiate both 3D engines
+        // Instantiate all 3D engines
         wheelGame = new LuckyWheelGame(document.getElementById('wheel-canvas-host'));
         raceGame = new RabbitRaceGame(document.getElementById('race-canvas-host'));
+        countdown3D = new Countdown3DStage(document.getElementById('countdown-3d-host'));
+
+        const syncCountdownLangUI = () => {
+          document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.cdlang === state.countdownLang);
+          });
+        };
+        syncCountdownLangUI();
 
         refreshAllDataViews();
+        applyTargetYearUI();
+
+        // Redraw 3D Canvas textures once Google Fonts (Thai Prompt / Orbitron) finish loading (fixes iOS Safari FOIT!)
+        const redrawAll3DText = () => {
+          if (wheelGame) wheelGame.redrawAllTextures();
+          if (raceGame) raceGame.updateYearSignage();
+          if (countdown3D) countdown3D.redraw();
+        };
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(redrawAll3DText).catch(() => {});
+        }
+        setTimeout(redrawAll3DText, 650);
+        setTimeout(redrawAll3DText, 1800);
+
+        // Fullscreen 3D Countdown Stage, TH/EN Language, Demo 10->0, & Editable Year (พ.ศ.) Bindings
+        document.getElementById('countdown-box').addEventListener('click', () => {
+          sound.playClick();
+          applyTargetYearUI();
+          if (countdown3D) countdown3D.open();
+        });
+        document.getElementById('btn-close-countdown-modal').addEventListener('click', () => {
+          sound.playClick();
+          if (countdown3D) countdown3D.close();
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sound.playClick();
+            state.countdownLang = btn.dataset.cdlang === 'en' ? 'en' : 'th';
+            saveState();
+            syncCountdownLangUI();
+            updateCountdownClock();
+            showToast(state.countdownLang === 'en' ? '🇬🇧 Countdown Voice: English (10..1)' : '🇹🇭 เสียงนับถอยหลัง: ภาษาไทย (สิบ..หนึ่ง)');
+          });
+        });
+        document.getElementById('btn-cd3d-demo').addEventListener('click', () => {
+          sound.playClick();
+          if (!countdown3D) return;
+          if (countdown3D.demoActive) {
+            countdown3D.stopDemo();
+          } else {
+            countdown3D.startDemo();
+          }
+        });
+        document.getElementById('btn-test-firework').addEventListener('click', () => {
+          sound.playFanfare();
+          sound.playFirework();
+          confetti.burst(165, 0.35);
+          if (countdown3D) countdown3D.triggerFireworkShow();
+          if (wheelGame) wheelGame.celebrate();
+        });
+        document.getElementById('btn-year-minus').addEventListener('click', () => {
+          sound.playClick();
+          setTargetYearBE((state.targetYearBE || 2570) - 1);
+        });
+        document.getElementById('btn-year-plus').addEventListener('click', () => {
+          sound.playClick();
+          setTargetYearBE((state.targetYearBE || 2570) + 1);
+        });
+        document.getElementById('input-year-be').addEventListener('change', e => {
+          setTargetYearBE(e.target.value);
+        });
+        document.getElementById('btn-modal-year-minus').addEventListener('click', () => {
+          sound.playClick();
+          setTargetYearBE((state.targetYearBE || 2570) - 1);
+        });
+        document.getElementById('btn-modal-year-plus').addEventListener('click', () => {
+          sound.playClick();
+          setTargetYearBE((state.targetYearBE || 2570) + 1);
+        });
 
         // Top Nav: Game Switcher
         document.getElementById('btn-game-wheel').addEventListener('click', () => switchGame('wheel'));
@@ -5031,6 +6137,23 @@
         };
         document.getElementById('volume-slider').addEventListener('input', onVolChange);
         document.getElementById('mobile-volume-slider').addEventListener('input', onVolChange);
+
+        // How-to-Play & Setup Guide Modal
+        document.getElementById('btn-guide').addEventListener('click', () => {
+          sound.playClick();
+          document.getElementById('guide-modal').classList.add('open');
+        });
+        document.getElementById('btn-close-guide').addEventListener('click', () => {
+          sound.playClick();
+          document.getElementById('guide-modal').classList.remove('open');
+        });
+        document.getElementById('btn-close-guide-x').addEventListener('click', () => {
+          sound.playClick();
+          document.getElementById('guide-modal').classList.remove('open');
+        });
+        document.getElementById('guide-modal').addEventListener('click', e => {
+          if (e.target.id === 'guide-modal') document.getElementById('guide-modal').classList.remove('open');
+        });
 
         // Fullscreen toggle
         document.getElementById('btn-fullscreen').addEventListener('click', () => {
@@ -5387,8 +6510,10 @@
         window.addEventListener('resize', () => {
           if (resizeRaf) cancelAnimationFrame(resizeRaf);
           resizeRaf = requestAnimationFrame(() => {
+            syncNavHeight();
             if (wheelGame) wheelGame.resize();
             if (raceGame) raceGame.resize();
+            if (countdown3D && countdown3D.isOpen) countdown3D.resize();
           });
         });
 
@@ -5399,7 +6524,9 @@
           const dt = Math.min(0.05, Math.max(0.001, (now - prevTime) / 1000));
           prevTime = now;
 
-          if (state.activeGame === 'wheel' && wheelGame) {
+          if (countdown3D && countdown3D.isOpen) {
+            countdown3D.update(dt);
+          } else if (state.activeGame === 'wheel' && wheelGame) {
             wheelGame.update(dt);
           } else if (state.activeGame === 'race' && raceGame) {
             raceGame.update(dt);
